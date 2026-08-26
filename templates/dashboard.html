@@ -100,14 +100,14 @@
             {% for ex in recommended_exercises %}
             <div onclick="openExerciseModal('{{ ex.id }}')" class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-[0px_4px_20px_rgba(31,41,55,0.08)] hover:shadow-[0px_10px_30px_rgba(31,41,55,0.12)] transition-all hover:-translate-y-1 cursor-pointer border border-surface-container-low flex flex-col">
                 <div class="h-48 relative bg-surface-container-low overflow-hidden">
-                    <img alt="{{ ex.name }}" class="w-full h-full object-cover" src="{{ ex.image }}" />
+                    <img alt="{{ ex.name }}" class="w-full h-full object-cover" src="{{ ex.image_path }}" />
                 </div>
                 <div class="p-card-padding flex-1 flex flex-col justify-between">
                     <div>
                         <h4 class="text-headline-md font-headline-md text-on-surface mb-2 font-bold">{{ ex.name }}</h4>
                         <div class="flex flex-wrap gap-2">
-                            <span class="px-3 py-1 bg-surface-container-low text-on-surface-variant text-label-md font-label-md rounded-full text-xs font-semibold">{{ ex.target_muscle }}</span>
-                            <span class="px-3 py-1 bg-surface-container-low text-on-surface-variant text-label-md font-label-md rounded-full text-xs">{{ ex.equipment }}</span>
+                            <span class="px-3 py-1 bg-surface-container-low text-on-surface-variant text-label-md font-label-md rounded-full text-xs font-semibold">{{ ex.muscle_group }}</span>
+                            <span class="px-3 py-1 bg-surface-container-low text-on-surface-variant text-label-md font-label-md rounded-full text-xs">{{ ex.equipment_required }}</span>
                         </div>
                     </div>
                     <div class="mt-4 pt-3 border-t border-surface-container flex items-center justify-between text-xs text-primary font-bold">

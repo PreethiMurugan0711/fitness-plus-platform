@@ -5,26 +5,38 @@
 {% block content %}
 <main class="flex-grow w-full max-w-7xl mx-auto px-4 md:px-container-margin py-6 md:py-section-gap flex flex-col gap-8 pb-28 md:pb-section-gap">
     
-    <header class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div>
+    <header class="flex flex-col md:flex-row justify-between gap-6">
+        <div class="flex-1">
             <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-secondary-fixed text-on-secondary-fixed rounded-full mb-3 shadow-sm">
                 <span class="material-symbols-outlined text-[18px]">bolt</span>
                 <span class="text-xs font-label-md tracking-wider font-bold uppercase">{{ plan_title }}</span>
             </div>
             <h1 class="text-headline-lg font-headline-lg text-on-surface font-extrabold">Your Daily Nutrition</h1>
             <p class="text-body-lg text-on-surface-variant">Log your meals and track your macros.</p>
+            <div class="mt-4 flex gap-4 text-sm font-label-md text-on-surface-variant">
+                <div class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-secondary">water_drop</span> {{ water_target }}L Water</div>
+                <div class="flex items-center gap-1"><span class="material-symbols-outlined text-sm text-secondary">medication</span> {{ vitamins | join(', ') }}</div>
+            </div>
         </div>
-        <div class="flex gap-4">
-            <div class="bg-surface-container-lowest p-4 rounded-2xl shadow-[0px_4px_20px_rgba(31,41,55,0.08)] min-w-[130px] border border-surface-container-low text-center">
-                <p class="text-xs font-label-md text-tertiary uppercase">Calories</p>
-                <p class="text-headline-md font-headline-md text-primary font-extrabold mt-1">{{ total_calories }} / {{ target_calories }}</p>
+        <div class="flex flex-wrap gap-4 items-center">
+            <div class="bg-surface-container-lowest p-4 rounded-2xl shadow-[0px_4px_20px_rgba(31,41,55,0.08)] min-w-[120px] border border-surface-container-low text-center">
+                <p class="text-[10px] font-label-md text-tertiary uppercase tracking-wider">Calories</p>
+                <p class="text-headline-sm font-headline-sm text-primary font-extrabold mt-1">{{ total_calories }} / {{ target_calories }}</p>
             </div>
-            <div class="bg-surface-container-lowest p-4 rounded-2xl shadow-[0px_4px_20px_rgba(31,41,55,0.08)] min-w-[130px] border border-surface-container-low text-center">
-                <p class="text-xs font-label-md text-tertiary uppercase">Protein</p>
-                <p class="text-headline-md font-headline-md text-secondary font-extrabold mt-1">{{ total_protein }} / {{ target_protein }}g</p>
+            <div class="bg-surface-container-lowest p-4 rounded-2xl shadow-[0px_4px_20px_rgba(31,41,55,0.08)] min-w-[100px] border border-surface-container-low text-center">
+                <p class="text-[10px] font-label-md text-tertiary uppercase tracking-wider">Protein</p>
+                <p class="text-headline-sm font-headline-sm text-secondary font-extrabold mt-1">{{ total_protein }}/{{ target_protein }}g</p>
             </div>
-            <button onclick="document.getElementById('addMealModal').classList.remove('hidden')" class="bg-primary hover:bg-primary-container text-on-primary rounded-2xl px-6 font-bold shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
-                <span class="material-symbols-outlined">add</span> Add Meal
+            <div class="bg-surface-container-lowest p-4 rounded-2xl shadow-[0px_4px_20px_rgba(31,41,55,0.08)] min-w-[100px] border border-surface-container-low text-center">
+                <p class="text-[10px] font-label-md text-tertiary uppercase tracking-wider">Carbs</p>
+                <p class="text-headline-sm font-headline-sm text-on-surface font-extrabold mt-1">{{ total_carbs }}/{{ target_carbs }}g</p>
+            </div>
+            <div class="bg-surface-container-lowest p-4 rounded-2xl shadow-[0px_4px_20px_rgba(31,41,55,0.08)] min-w-[100px] border border-surface-container-low text-center">
+                <p class="text-[10px] font-label-md text-tertiary uppercase tracking-wider">Fat</p>
+                <p class="text-headline-sm font-headline-sm text-on-surface font-extrabold mt-1">{{ total_fat }}/{{ target_fat }}g</p>
+            </div>
+            <button onclick="document.getElementById('addMealModal').classList.remove('hidden')" class="bg-primary hover:bg-primary-container text-on-primary rounded-2xl h-14 px-6 font-bold shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 shrink-0">
+                <span class="material-symbols-outlined">add</span> Log Meal
             </button>
         </div>
     </header>
@@ -32,32 +44,57 @@
     <!-- Meals Grid -->
     <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
         {% for meal_key, logs in meals_dict.items() %}
-        <article class="bg-surface-container-lowest rounded-2xl p-6 shadow-[0px_4px_20px_rgba(31,41,55,0.08)] border border-surface-container-low flex flex-col">
+        <article class="bg-surface-container-lowest rounded-2xl p-6 shadow-[0px_4px_20px_rgba(31,41,55,0.08)] border border-surface-container-low flex flex-col relative overflow-hidden">
             <div class="flex justify-between items-center mb-4 pb-3 border-b border-surface-container-low">
                 <h3 class="font-headline-md text-xl font-bold text-on-surface flex items-center gap-2">
                     <span class="material-symbols-outlined text-primary">restaurant_menu</span>
                     {{ meal_key }}
                 </h3>
             </div>
+            
+            <!-- Recommendations -->
+            <div class="bg-primary/5 rounded-xl p-4 mb-4 border border-primary/10">
+                <h4 class="text-xs font-label-md uppercase tracking-wider text-primary font-bold mb-2 flex items-center gap-1"><span class="material-symbols-outlined text-sm">lightbulb</span> Suggested</h3>
+                <ul class="space-y-2">
+                    {% for suggestion in plan_suggestions[meal_key] %}
+                    <li class="flex justify-between items-start text-sm">
+                        <div>
+                            <p class="font-semibold text-on-surface">{{ suggestion.name }}</p>
+                            <p class="text-xs text-on-surface-variant">{{ suggestion.qty }}</p>
+                        </div>
+                        <div class="text-right text-[10px] font-label-md text-on-surface-variant">
+                            {{ suggestion.cals }} kcal<br>P:{{ suggestion.p }} C:{{ suggestion.c }} F:{{ suggestion.f }}
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+
             <div class="flex-1">
                 {% if logs %}
+                <h4 class="text-xs font-label-md uppercase tracking-wider text-on-surface-variant font-bold mb-3 mt-4">Logged Items</h4>
                 <ul class="space-y-4">
                     {% for item in logs %}
-                    <li class="flex items-start justify-between">
+                    <li class="flex items-start justify-between bg-surface-container-low p-3 rounded-lg border border-surface-container">
                         <div class="flex items-start gap-2.5">
                             <span class="material-symbols-outlined text-secondary text-lg mt-0.5">check_circle</span>
                             <div>
                                 <p class="text-body-md font-semibold text-on-surface">{{ item.food_name }}</p>
-                                <p class="text-xs text-on-surface-variant">{{ item.calories }} kcal, {{ item.protein }}g protein</p>
+                                <p class="text-xs text-on-surface-variant flex gap-2">
+                                    <span>{{ item.calories }} kcal</span>
+                                    <span>P: {{ item.protein }}g</span>
+                                    <span>C: {{ item.carbs }}g</span>
+                                    <span>F: {{ item.fat }}g</span>
+                                </p>
                             </div>
                         </div>
                     </li>
                     {% endfor %}
                 </ul>
                 {% else %}
-                <div class="h-full flex flex-col items-center justify-center py-6 text-on-surface-variant opacity-70">
+                <div class="h-full flex flex-col items-center justify-center py-6 text-on-surface-variant opacity-70 mt-4">
                     <span class="material-symbols-outlined text-4xl mb-2">no_meals</span>
-                    <p class="text-sm font-medium">No {{ meal_key.lower() }} logged yet.</p>
+                    <p class="text-sm font-medium">No items logged yet.</p>
                 </div>
                 {% endif %}
             </div>
@@ -97,6 +134,14 @@
                         <label class="block text-sm font-label-md font-bold text-on-surface mb-2">Protein (g)</label>
                         <input type="number" id="mealProtein" placeholder="0" required class="w-full bg-surface-container rounded-xl px-4 py-3 text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary border-none">
                     </div>
+                    <div>
+                        <label class="block text-sm font-label-md font-bold text-on-surface mb-2">Carbs (g)</label>
+                        <input type="number" id="mealCarbs" placeholder="0" value="0" required class="w-full bg-surface-container rounded-xl px-4 py-3 text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary border-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-label-md font-bold text-on-surface mb-2">Fat (g)</label>
+                        <input type="number" id="mealFat" placeholder="0" value="0" required class="w-full bg-surface-container rounded-xl px-4 py-3 text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary border-none">
+                    </div>
                 </div>
                 <button type="submit" class="w-full bg-primary text-on-primary rounded-xl py-3.5 font-bold mt-2 shadow hover:bg-primary-container hover:shadow-lg transition-all">
                     Save Meal
@@ -112,7 +157,10 @@
                 meal_type: document.getElementById('mealType').value,
                 food_name: document.getElementById('foodName').value,
                 calories: parseInt(document.getElementById('mealCalories').value),
-                protein: parseInt(document.getElementById('mealProtein').value)
+                protein: parseInt(document.getElementById('mealProtein').value),
+                carbs: parseInt(document.getElementById('mealCarbs').value) || 0,
+                fat: parseInt(document.getElementById('mealFat').value) || 0,
+                fiber: 0
             };
             
             try {

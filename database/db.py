@@ -56,8 +56,8 @@ def init_db():
         exercise_name TEXT NOT NULL,
         set_number INTEGER NOT NULL,
         reps INTEGER NOT NULL,
-        weight REAL NOT NULL,
-        volume REAL NOT NULL,
+        weight REAL,
+        volume REAL,
         rest_time INTEGER DEFAULT 60,
         completed INTEGER DEFAULT 1,
         FOREIGN KEY (session_id) REFERENCES workout_sessions(id)
@@ -84,8 +84,26 @@ def init_db():
         food_name TEXT NOT NULL,
         calories INTEGER NOT NULL,
         protein INTEGER NOT NULL,
+        carbs INTEGER DEFAULT 0,
+        fat INTEGER DEFAULT 0,
+        fiber INTEGER DEFAULT 0,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         FOREIGN KEY (user_id) REFERENCES users(id)
+    )
+    """)
+
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS exercises (
+        id TEXT PRIMARY KEY,
+        name TEXT NOT NULL,
+        description TEXT,
+        muscle_group TEXT,
+        exercise_type TEXT,
+        difficulty TEXT,
+        equipment_required TEXT,
+        image_path TEXT,
+        sets_recommended INTEGER,
+        reps_recommended INTEGER
     )
     """)
 
@@ -392,13 +410,13 @@ def get_heatmap_data(user_id, total_days=182):
 
     return days
 
-def log_meal(user_id, date_str, meal_type, food_name, calories, protein):
+def log_meal(user_id, date_str, meal_type, food_name, calories, protein, carbs=0, fat=0, fiber=0):
     conn = get_db_connection()
     cursor = conn.cursor()
     cursor.execute("""
-        INSERT INTO diet_logs (user_id, date, meal_type, food_name, calories, protein)
-        VALUES (?, ?, ?, ?, ?, ?)
-    """, (user_id, date_str, meal_type, food_name, calories, protein))
+        INSERT INTO diet_logs (user_id, date, meal_type, food_name, calories, protein, carbs, fat, fiber)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    """, (user_id, date_str, meal_type, food_name, calories, protein, carbs, fat, fiber))
     conn.commit()
     conn.close()
 

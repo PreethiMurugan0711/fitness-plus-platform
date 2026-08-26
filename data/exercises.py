@@ -68,7 +68,7 @@ EXERCISES = [
     {
         "id": "pull_up",
         "name": "Pull-Up",
-        "image": "/static/images/pull_up.svg",
+        "image": "/static/images/pull_up.png",
         "target_muscle": "Latissimus Dorsi & Biceps",
         "category": "Back",
         "equipment": "Pull-up Bar",
@@ -90,7 +90,7 @@ EXERCISES = [
     {
         "id": "push_up",
         "name": "Push-Up",
-        "image": "/static/images/push_up.svg",
+        "image": "/static/images/push_up.png",
         "target_muscle": "Chest, Shoulders & Triceps",
         "category": "Chest",
         "equipment": "No Equipment",
@@ -132,7 +132,7 @@ EXERCISES = [
     {
         "id": "bicep_curl",
         "name": "Bicep Curl",
-        "image": "/static/images/bicep_curl.svg",
+        "image": "/static/images/bicep_curl.png",
         "target_muscle": "Biceps Brachii",
         "category": "Arms",
         "equipment": "Dumbbells",
@@ -153,7 +153,7 @@ EXERCISES = [
     {
         "id": "tricep_extension",
         "name": "Tricep Extension",
-        "image": "/static/images/tricep_extension.svg",
+        "image": "/static/images/tricep_extension.png",
         "target_muscle": "Triceps Brachii",
         "category": "Arms",
         "equipment": "Dumbbells",
@@ -195,7 +195,7 @@ EXERCISES = [
     {
         "id": "leg_press",
         "name": "Leg Press",
-        "image": "/static/images/leg_press.svg",
+        "image": "/static/images/leg_press.png",
         "target_muscle": "Quadriceps & Glutes",
         "category": "Legs",
         "equipment": "Machine / Gym",
@@ -216,7 +216,7 @@ EXERCISES = [
     {
         "id": "lunges",
         "name": "Lunges",
-        "image": "/static/images/lunges.svg",
+        "image": "/static/images/lunges.png",
         "target_muscle": "Quadriceps, Glutes & Hamstrings",
         "category": "Legs",
         "equipment": "Dumbbells / Bodyweight",

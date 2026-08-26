@@ -157,6 +157,8 @@ def personalized_result():
     rec = get_personalized_recommendation(user["goal"], user["experience"], user["equipment"])
     return render_template("personalized_result.html", user=user, rec=rec)
 
+from recommendation_engine import get_recommended_exercises, generate_workout_title, get_all_db_exercises
+
 @app.route("/dashboard")
 def dashboard():
     user = get_user(session.get("user_id"))
@@ -165,9 +167,11 @@ def dashboard():
 
     streaks = get_streaks(user["id"])
     motivational_msg = get_motivational_message(streaks["current_streak"])
-    routine = get_workout_routine_for_user(user["goal"])
-    all_ex = get_all_exercises()
-    recommended_exercises = all_ex[:3]
+    
+    # Adaptive Recommendation
+    recommended_exercises = get_recommended_exercises(user["id"], user["goal"], user["experience"], limit=3)
+    dynamic_title = generate_workout_title(user["goal"], user["experience"])
+    routine = {"name": dynamic_title, "exercises": [e["id"] for e in recommended_exercises], "duration": 45}
 
     # Check for milestone celebration
     milestone = None
@@ -194,9 +198,11 @@ def workout():
     if not user:
         return redirect(url_for("login"))
 
-    all_ex = get_all_exercises()
-    routine = get_workout_routine_for_user(user["goal"])
-    return render_template("workout.html", user=user, exercises=all_ex, routine=routine)
+    all_ex = get_all_db_exercises()
+    dynamic_title = generate_workout_title(user["goal"], user["experience"])
+    recommended_exercises = get_recommended_exercises(user["id"], user["goal"], user["experience"], limit=5)
+    routine = {"name": dynamic_title, "exercises": [e["id"] for e in recommended_exercises], "duration": 45}
+    return render_template("workout.html", user=user, exercises=all_ex, recommended_exercises=recommended_exercises, routine=routine)
 
 @app.route("/start-workout", methods=["GET", "POST"])
 def start_workout():
@@ -210,7 +216,15 @@ def start_workout():
 
 @app.route("/exercise/<name>")
 def exercise_details(name):
-    ex = get_exercise_by_name_or_id(name)
+    # Lookup in DB
+    all_ex = get_all_db_exercises()
+    ex = None
+    query_lower = (name or "").lower().replace("-", "_").replace(" ", "_")
+    for db_ex in all_ex:
+        if db_ex["id"] == query_lower or db_ex["name"].lower() == (name or "").lower():
+            ex = db_ex
+            break
+            
     if not ex:
         flash("Exercise not found.", "error")
         return redirect(url_for("workout"))
@@ -273,18 +287,57 @@ def diet():
         return redirect(url_for("login"))
 
     goal_lower = (user["goal"] or "Build Muscle").lower()
+    weight_kg = user["weight"] or 70.0
+    
+    # Adaptive Macro Calculations
     if "lose" in goal_lower or "slim" in goal_lower:
         plan_title = "WEIGHT LOSS & FAT BURN"
-        target_calories = 2100
-        target_protein = 160
-    elif "strength" in goal_lower:
-        plan_title = "MAXIMUM POWER & STRENGTH"
-        target_calories = 2700
-        target_protein = 175
-    else: # Build Muscle / General
-        plan_title = "BUILD MUSCLE & HYPERTROPHY"
-        target_calories = 2850
-        target_protein = 180
+        target_calories = int(weight_kg * 24) # Caloric deficit
+        target_protein = int(weight_kg * 2.2) # High protein to preserve muscle
+        target_carbs = int((target_calories * 0.4) / 4)
+        target_fat = int((target_calories * 0.25) / 9)
+        target_fiber = 35
+        water_target = 3.0
+        
+        plan_suggestions = {
+            "Breakfast": [{"name": "Egg White Omelette with Spinach", "qty": "3 eggs + 1 cup spinach", "cals": 250, "p": 25, "c": 5, "f": 10}, {"name": "Black Coffee", "qty": "1 cup", "cals": 5, "p": 0, "c": 0, "f": 0}],
+            "Snack": [{"name": "Greek Yogurt with Berries", "qty": "150g", "cals": 120, "p": 15, "c": 12, "f": 0}],
+            "Lunch": [{"name": "Grilled Chicken Salad", "qty": "200g chicken, mixed greens", "cals": 350, "p": 45, "c": 10, "f": 12}],
+            "Dinner": [{"name": "Baked Salmon & Broccoli", "qty": "150g salmon, 1 cup broccoli", "cals": 400, "p": 35, "c": 10, "f": 22}]
+        }
+        vitamins = ["Vitamin C (Broccoli, Berries)", "Omega-3 (Salmon)"]
+    elif "strength" in goal_lower or "muscle" in goal_lower or "bulk" in goal_lower:
+        plan_title = "BUILD MUSCLE & POWER"
+        target_calories = int(weight_kg * 35) # Caloric surplus
+        target_protein = int(weight_kg * 2.0)
+        target_carbs = int((target_calories * 0.5) / 4)
+        target_fat = int((target_calories * 0.25) / 9)
+        target_fiber = 30
+        water_target = 3.5
+        
+        plan_suggestions = {
+            "Breakfast": [{"name": "Whole Eggs & Oatmeal", "qty": "3 eggs, 100g oats", "cals": 550, "p": 30, "c": 60, "f": 20}, {"name": "Banana", "qty": "1 medium", "cals": 105, "p": 1, "c": 27, "f": 0}],
+            "Snack": [{"name": "Whey Protein Shake & Almonds", "qty": "1 scoop, 30g nuts", "cals": 300, "p": 30, "c": 10, "f": 15}],
+            "Lunch": [{"name": "Chicken Breast & Brown Rice", "qty": "200g chicken, 150g rice", "cals": 600, "p": 50, "c": 75, "f": 10}],
+            "Dinner": [{"name": "Lean Steak & Sweet Potato", "qty": "200g steak, 200g potato", "cals": 650, "p": 55, "c": 50, "f": 20}]
+        }
+        vitamins = ["Zinc & Iron (Steak)", "Vitamin B (Oats, Meat)"]
+    else: # General Fitness
+        plan_title = "BALANCED HEALTH & FITNESS"
+        target_calories = int(weight_kg * 30) # Maintenance
+        target_protein = int(weight_kg * 1.6)
+        target_carbs = int((target_calories * 0.45) / 4)
+        target_fat = int((target_calories * 0.3) / 9)
+        target_fiber = 30
+        water_target = 2.5
+        
+        plan_suggestions = {
+            "Breakfast": [{"name": "Avocado Toast & Eggs", "qty": "2 slices, 2 eggs, 1/2 avocado", "cals": 450, "p": 20, "c": 35, "f": 22}],
+            "Snack": [{"name": "Apple & Peanut Butter", "qty": "1 apple, 1 tbsp PB", "cals": 200, "p": 5, "c": 25, "f": 8}],
+            "Lunch": [{"name": "Turkey Wrap", "qty": "1 wrap, 150g turkey", "cals": 450, "p": 35, "c": 40, "f": 15}],
+            "Dinner": [{"name": "Chicken Stir-fry with Veggies", "qty": "150g chicken, mixed veg, soy", "cals": 400, "p": 35, "c": 30, "f": 12}]
+        }
+        vitamins = ["Vitamin A (Sweet Potato, Spinach)", "Potassium (Avocado, Banana)"]
 
     today = date.today().isoformat()
     logs = get_diet_logs(user["id"], today)
@@ -298,18 +351,27 @@ def diet():
     
     total_calories = 0
     total_protein = 0
+    total_carbs = 0
+    total_fat = 0
+    total_fiber = 0
     
     for log in logs:
         meal_type = log["meal_type"]
         if meal_type in meals_dict:
             meals_dict[meal_type].append(log)
-            total_calories += log["calories"]
-            total_protein += log["protein"]
+            total_calories += log.get("calories", 0)
+            total_protein += log.get("protein", 0)
+            total_carbs += log.get("carbs", 0)
+            total_fat += log.get("fat", 0)
+            total_fiber += log.get("fiber", 0)
 
     return render_template("diet.html", user=user, plan_title=plan_title, 
-                           target_calories=target_calories, target_protein=target_protein, 
-                           meals_dict=meals_dict, total_calories=total_calories, 
-                           total_protein=total_protein)
+                           target_calories=target_calories, target_protein=target_protein,
+                           target_carbs=target_carbs, target_fat=target_fat, target_fiber=target_fiber,
+                           total_calories=total_calories, total_protein=total_protein,
+                           total_carbs=total_carbs, total_fat=total_fat, total_fiber=total_fiber,
+                           meals_dict=meals_dict, plan_suggestions=plan_suggestions,
+                           water_target=water_target, vitamins=vitamins)
 
 @app.route("/packages")
 def packages():
@@ -417,50 +479,71 @@ def api_streak():
     streaks["message"] = get_motivational_message(streaks["current_streak"])
     return jsonify(streaks)
 
-@app.route("/api/complete-set", methods=["POST"])
-def api_complete_set():
+@app.route("/api/complete-exercise", methods=["POST"])
+def api_complete_exercise():
     user = get_user(session.get("user_id"))
     if not user:
         return jsonify({"error": "Unauthorized"}), 401
 
     data = request.get_json() or {}
-    exercise_name = data.get("exercise_name", "Bench Press")
-    set_number = int(data.get("set_number", 1))
-    reps = int(data.get("reps", 10))
-    weight = float(data.get("weight", 40.0))
-    volume = float(data.get("volume", reps * weight))
-    rest_time = int(data.get("rest_time", 60))
+    exercise_name = data.get("exercise_name", "Unknown Exercise")
+    sets_data = data.get("sets", [])
 
-    # Record or link session
-    today = date.today().isoformat()
     conn = get_db_connection()
     cursor = conn.cursor()
 
+    # Determine if bodyweight
+    is_bodyweight = False
+    cursor.execute("SELECT equipment_required, exercise_type FROM exercises WHERE name = ? COLLATE NOCASE", (exercise_name,))
+    ex_row = cursor.fetchone()
+    if ex_row and (ex_row["equipment_required"] == "none" or ex_row["exercise_type"] == "bodyweight" or ex_row["exercise_type"] == "cardio"):
+        is_bodyweight = True
+
     # Find or create today's in-progress session
+    today = date.today().isoformat()
     cursor.execute("""
         SELECT id FROM workout_sessions
-        WHERE user_id = ? AND date = ?
+        WHERE user_id = ? AND date = ? AND completed = 0
         ORDER BY id DESC LIMIT 1
     """, (user["id"], today))
     session_row = cursor.fetchone()
+    
     if session_row:
         session_id = session_row["id"]
     else:
         cursor.execute("""
             INSERT INTO workout_sessions (user_id, date, workout_name, duration, total_reps, total_volume, total_sets, completed)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
-        """, (user["id"], today, "Today's Workout", 0, 0, 0, 0, 0))
+            VALUES (?, ?, ?, ?, ?, ?, ?, 0)
+        """, (user["id"], today, "Today's Workout", 0, 0, 0, 0))
         session_id = cursor.lastrowid
 
-    cursor.execute("""
-        INSERT INTO workout_sets (session_id, exercise_name, set_number, reps, weight, volume, rest_time, completed)
-        VALUES (?, ?, ?, ?, ?, ?, ?, 1)
-    """, (session_id, exercise_name, set_number, reps, weight, volume, rest_time))
+    total_ex_volume = 0
+    total_ex_reps = 0
+
+    for s in sets_data:
+        set_number = int(s.get("set_number", 1))
+        reps = int(s.get("reps", 0))
+        rest_time = int(s.get("rest_time", 60))
+
+        if is_bodyweight:
+            weight = None
+            volume = None
+        else:
+            weight = float(s.get("weight", 0))
+            volume = float(reps * weight)
+            total_ex_volume += volume
+            
+        total_ex_reps += reps
+
+        cursor.execute("""
+            INSERT INTO workout_sets (session_id, exercise_name, set_number, reps, weight, volume, rest_time, completed)
+            VALUES (?, ?, ?, ?, ?, ?, ?, 1)
+        """, (session_id, exercise_name, set_number, reps, weight, volume, rest_time))
 
     conn.commit()
     conn.close()
 
-    return jsonify({"success": True, "session_id": session_id, "volume": volume})
+    return jsonify({"success": True, "session_id": session_id, "exercise_volume": total_ex_volume if not is_bodyweight else "N/A"})
 
 @app.route("/api/complete-workout", methods=["POST"])
 def api_complete_workout():
@@ -473,16 +556,33 @@ def api_complete_workout():
     duration = int(data.get("duration", 45))
     total_sets = int(data.get("total_sets", 15))
     total_reps = int(data.get("total_reps", 150))
-    total_volume = float(data.get("total_volume", 4250.0))
+    total_volume = float(data.get("total_volume", 0.0))
     today = date.today().isoformat()
 
     conn = get_db_connection()
     cursor = conn.cursor()
 
     cursor.execute("""
-        INSERT INTO workout_sessions (user_id, date, workout_name, duration, total_reps, total_volume, total_sets, completed)
-        VALUES (?, ?, ?, ?, ?, ?, ?, 1)
-    """, (user["id"], today, workout_name, duration, total_reps, total_volume, total_sets))
+        SELECT id FROM workout_sessions
+        WHERE user_id = ? AND date = ? AND completed = 0
+        ORDER BY id DESC LIMIT 1
+    """, (user["id"], today))
+    session_row = cursor.fetchone()
+
+    if session_row:
+        # Update existing session
+        cursor.execute("""
+            UPDATE workout_sessions
+            SET workout_name = ?, duration = ?, total_reps = ?, total_volume = ?, total_sets = ?, completed = 1
+            WHERE id = ?
+        """, (workout_name, duration, total_reps, total_volume, total_sets, session_row["id"]))
+    else:
+        # Fallback if no sets were logged but they finished anyway
+        cursor.execute("""
+            INSERT INTO workout_sessions (user_id, date, workout_name, duration, total_reps, total_volume, total_sets, completed)
+            VALUES (?, ?, ?, ?, ?, ?, ?, 1)
+        """, (user["id"], today, workout_name, duration, total_reps, total_volume, total_sets))
+        
     conn.commit()
     conn.close()
 
@@ -516,6 +616,9 @@ def api_log_meal():
     try:
         calories = int(data.get("calories", 0))
         protein = int(data.get("protein", 0))
+        carbs = int(data.get("carbs", 0))
+        fat = int(data.get("fat", 0))
+        fiber = int(data.get("fiber", 0))
     except ValueError:
         return jsonify({"error": "Invalid values"}), 400
 
@@ -523,7 +626,7 @@ def api_log_meal():
         return jsonify({"error": "Food name is required"}), 400
 
     today = date.today().isoformat()
-    log_meal(user["id"], today, meal_type, food_name, calories, protein)
+    log_meal(user["id"], today, meal_type, food_name, calories, protein, carbs, fat, fiber)
     return jsonify({"success": True})
 
 if __name__ == "__main__":
