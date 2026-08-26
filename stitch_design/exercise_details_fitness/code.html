@@ -1,0 +1,186 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Exercise Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#005137",
+                        "background": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "tertiary-container": "#6b7586",
+                        "on-tertiary-container": "#fdfcff",
+                        "on-tertiary-fixed": "#121c2a",
+                        "tertiary-fixed-dim": "#bdc7d9",
+                        "secondary-fixed": "#b7eaff",
+                        "secondary": "#006780",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#6cd3f7",
+                        "primary-fixed-dim": "#68dba9",
+                        "surface-container-low": "#f3f4f5",
+                        "on-error": "#ffffff",
+                        "primary-container": "#00855d",
+                        "on-secondary-container": "#006077",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#d9e3f6",
+                        "on-surface-variant": "#3d4a42",
+                        "surface-bright": "#f8f9fa",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#76dcff",
+                        "on-primary-container": "#f5fff7",
+                        "on-surface": "#191c1d",
+                        "on-primary-fixed": "#002114",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#85f8c4",
+                        "on-secondary-fixed-variant": "#004e61",
+                        "surface": "#f8f9fa",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-container-high": "#e7e8e9",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#001f28",
+                        "inverse-primary": "#68dba9",
+                        "surface-container": "#edeeef",
+                        "surface-variant": "#e1e3e4",
+                        "inverse-surface": "#2e3132",
+                        "surface-tint": "#006c4a",
+                        "surface-dim": "#d9dadb",
+                        "on-tertiary-fixed-variant": "#3d4756",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#bccac0",
+                        "tertiary": "#525d6c",
+                        "outline": "#6d7a72",
+                        "primary": "#006948"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "section-gap": "48px",
+                        "card-padding": "20px",
+                        "base": "8px",
+                        "container-margin": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "timer-display": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "timer-display": ["64px", { "lineHeight": "64px", "fontWeight": "800" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex items-center justify-center p-gutter">
+<!-- Modal Overlay -->
+<div class="fixed inset-0 bg-on-background/50 backdrop-blur-sm z-40 flex items-center justify-center p-4">
+<!-- Modal Container -->
+<div class="bg-surface-container-lowest w-full max-w-4xl rounded-2xl shadow-[0px_10px_30px_rgba(31,41,55,0.12)] overflow-hidden flex flex-col md:flex-row relative max-h-[921px]">
+<!-- Close Button (Absolute for mobile, relative in flex for desktop if preferred, but absolute works universally for modal) -->
+<button aria-label="Close" class="absolute top-4 right-4 z-50 bg-surface/80 p-2 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<!-- Image Section -->
+<div class="w-full md:w-1/2 relative bg-surface-container-low min-h-[300px] md:min-h-full flex-shrink-0">
+<img class="w-full h-full object-cover absolute inset-0" data-alt="A professional fitness model performing a barbell bench press in a modern, well-lit gym. The lighting is high-key and soft, creating a pristine, light-mode aesthetic. The gym environment is minimalist, with subtle emerald green accents echoing a corporate modern fitness brand. The focus is purely on the kinetic energy and proper form of the exercise, avoiding visual clutter." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDO7WGYFMLW2FdMg6RHfqUjLmNP6GBbA8yjjK_Du950r8ekyPN_X0z5PjYEwGTB1uc4UgOJXl3dCu6QRXrurQROQHWCEsLBASPhr7ramyh5So3toESm7TJ58HdsMTmQipYDuoocs7-UvMNj9DaGO0agasZm9hczy5FXRODZ4Dhn8g_f7iIXjUOp9XeXsr7kpZfF3hQh-iRlhpln5KsQWB0jvJe4TUbS0N6QULjbrSVmj4z3cJvJwwOa9Q">
+<!-- Gradient Overlay for lower text legibility if needed, though in this design we keep it clean -->
+<div class="absolute inset-0 bg-gradient-to-t from-on-background/40 to-transparent md:hidden"></div>
+</div>
+<!-- Content Section -->
+<div class="w-full md:w-1/2 p-container-margin md:p-8 flex flex-col overflow-y-auto">
+<!-- Header -->
+<div class="mb-6">
+<span class="inline-block bg-primary-container text-on-primary-container font-label-md text-label-md px-3 py-1 rounded-full mb-3 uppercase tracking-wider">Chest</span>
+<h1 class="font-headline-lg text-headline-lg md:hidden">Barbell Bench Press</h1>
+<h1 class="font-headline-lg text-headline-lg hidden md:block">Barbell Bench Press</h1>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-2 gap-4 mb-section-gap">
+<div class="bg-surface p-4 rounded-xl flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="fitness_center">fitness_center</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant text-xs uppercase">Equipment</p>
+<p class="font-body-md text-body-md font-semibold">Barbell, Bench</p>
+</div>
+</div>
+<div class="bg-surface p-4 rounded-xl flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="timer">timer</span>
+<div>
+<p class="font-label-md text-label-md text-on-surface-variant text-xs uppercase">Rest</p>
+<p class="font-body-md text-body-md font-semibold">90 Seconds</p>
+</div>
+</div>
+</div>
+<!-- Description & Instructions -->
+<div class="flex-grow space-y-6">
+<div>
+<h3 class="font-headline-md text-headline-md text-lg mb-2">Overview</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">The barbell bench press is a classic upper-body strength exercise that primarily targets the pectoralis major, anterior deltoids, and triceps. It is foundational for building pushing strength and upper body muscle mass.</p>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-lg mb-3">Instructions</h3>
+<ol class="list-decimal list-inside font-body-md text-body-md text-on-surface-variant space-y-2">
+<li>Lie on your back on a flat bench with your feet flat on the floor.</li>
+<li>Grip the barbell slightly wider than shoulder-width apart.</li>
+<li>Unrack the bar and hold it straight over your chest.</li>
+<li>Slowly lower the bar to your mid-chest while keeping your elbows at roughly a 45-degree angle.</li>
+<li>Press the bar back up in a straight line to the starting position.</li>
+</ol>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-lg mb-3">Recommended</h3>
+<div class="flex gap-4">
+<div class="bg-surface-container p-3 rounded-lg flex-1 text-center">
+<span class="block font-label-md text-label-md text-on-surface-variant mb-1">Sets</span>
+<span class="font-headline-md text-headline-md text-primary">3-4</span>
+</div>
+<div class="bg-surface-container p-3 rounded-lg flex-1 text-center">
+<span class="block font-label-md text-label-md text-on-surface-variant mb-1">Reps</span>
+<span class="font-headline-md text-headline-md text-primary">8-12</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Actions -->
+<div class="mt-8 pt-4 border-t border-surface-variant flex flex-col sm:flex-row gap-4">
+<button class="bg-primary hover:bg-on-primary-fixed-variant text-on-primary font-label-md text-label-md h-[64px] rounded-xl flex-grow flex items-center justify-center gap-2 transition-colors shadow-sm">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                        Add To Workout
+                    </button>
+</div>
+</div>
+</div>
+</div>
+</body></html>

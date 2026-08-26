@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}FITNESS+ | Active Workout Session{% endblock %}
+
+{% block body_content %}
+<div class="bg-background text-on-background font-body-md antialiased min-h-screen flex flex-col justify-between" id="workout-session-container">
+    
+    <!-- Focused Header (No complex distractions) -->
+    <header class="w-full px-container-margin py-4 flex justify-between items-center bg-surface-container-lowest border-b border-surface-container-high sticky top-0 z-20 shrink-0">
+        <a href="{{ url_for('dashboard') }}" class="text-on-surface-variant hover:text-error flex items-center gap-1 font-label-md text-xs" onclick="return confirm('Exit workout? Current progress will not be saved.');">
+            <span class="material-symbols-outlined">close</span> Exit
+        </a>
+        <div class="text-center">
+            <p class="text-on-surface-variant font-label-md text-[11px] uppercase tracking-wider">ACTIVE WORKOUT</p>
+            <h1 class="font-headline-md text-headline-md text-primary text-center font-bold" id="workout-title">Chest & Triceps</h1>
+        </div>
+        <div class="flex items-center gap-2 bg-surface-container-low px-3 py-1 rounded-full font-label-md text-xs font-bold text-on-surface">
+            <span class="material-symbols-outlined text-secondary text-sm">schedule</span>
+            <span id="workout-duration-display">00:00</span>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 px-4 md:px-container-margin py-6 w-full max-w-4xl mx-auto flex flex-col gap-6">
+        
+        <!-- Progress Bar Section -->
+        <section class="w-full flex flex-col gap-2">
+            <div class="flex justify-between items-center w-full px-1">
+                <span class="font-label-md text-label-md text-on-surface-variant font-semibold" id="exercise-progress-text">Exercise 1 of 5</span>
+                <span class="font-label-md text-label-md text-primary font-bold" id="workout-progress-percent">0%</span>
+            </div>
+            <div class="w-full h-3 bg-surface-variant rounded-full overflow-hidden">
+                <div class="h-full bg-primary rounded-full transition-all duration-300" id="workout-progress-bar" style="width: 5%;"></div>
+            </div>
+        </section>
+
+        <!-- Exercise Visual & Details Section -->
+        <section class="bg-surface-container-lowest rounded-2xl shadow-[0px_4px_20px_rgba(31,41,55,0.08)] overflow-hidden flex flex-col md:flex-row border border-surface-container-low">
+            <div class="w-full md:w-1/2 aspect-video md:aspect-auto md:h-auto bg-surface-container-low relative overflow-hidden flex items-center justify-center">
+                <img id="exercise-image" class="w-full h-full object-cover min-h-[220px]" src="{{ url_for('static', filename='images/workout_session_bench.png') }}" alt="Exercise illustration" />
+            </div>
+            <div class="w-full md:w-1/2 p-6 flex flex-col justify-between gap-4">
+                <div>
+                    <h2 class="font-headline-lg text-headline-lg text-on-surface mb-2 font-bold" id="exercise-name">Bench Press</h2>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-primary-container text-on-primary-container font-label-md text-xs px-3 py-1 rounded-full flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[14px]">target</span>
+                            <span id="exercise-muscle">Chest & Triceps</span>
+                        </span>
+                        <span class="bg-surface-container-high text-on-surface font-label-md text-xs px-3 py-1 rounded-full flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[14px]">fitness_center</span>
+                            <span id="exercise-equipment">Barbell + Bench</span>
+                        </span>
+                    </div>
+                    <p class="font-body-md text-body-md text-on-surface-variant" id="exercise-desc">
+                        A compound upper-body pushing exercise. Keep feet flat on floor, maintain a slight arch in lower back, and lower bar to mid-chest.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Set Tracking Card -->
+        <section class="bg-surface-container-lowest rounded-2xl shadow-[0px_4px_20px_rgba(31,41,55,0.08)] p-6 border border-surface-container-low">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="font-headline-md text-headline-md text-on-surface font-bold">Track Set</h3>
+                <span class="bg-primary-container text-on-primary-container font-label-md text-xs px-4 py-1.5 rounded-full font-bold" id="current-set-badge">SET 1 OF 4</span>
+            </div>
+            
+            <div class="grid grid-cols-3 gap-4 mb-6">
+                <!-- Reps Input -->
+                <div class="flex flex-col items-center bg-surface-container-low p-4 rounded-xl">
+                    <label class="font-label-md text-label-md text-on-surface-variant mb-2" for="set-reps-input">REPS</label>
+                    <input type="number" id="set-reps-input" class="w-full text-center font-display-lg text-3xl md:text-display-lg text-primary font-extrabold bg-transparent border-none focus:ring-0 outline-none" value="10" min="1" max="500" oninput="window.workoutManager?.updateVolumeLive()">
+                </div>
+
+                <!-- Weight Input -->
+                <div class="flex flex-col items-center bg-surface-container-low p-4 rounded-xl">
+                    <label class="font-label-md text-label-md text-on-surface-variant mb-2" for="set-weight-input">WEIGHT (kg)</label>
+                    <div class="flex items-baseline justify-center w-full">
+                        <input type="number" id="set-weight-input" class="w-20 text-center font-display-lg text-3xl md:text-display-lg text-on-surface font-extrabold bg-transparent border-none focus:ring-0 outline-none" value="40" min="0" max="1000" step="0.5" oninput="window.workoutManager?.updateVolumeLive()">
+                    </div>
+                </div>
+
+                <!-- Volume Display -->
+                <div class="flex flex-col items-center bg-surface-container-low p-4 rounded-xl">
+                    <span class="font-label-md text-label-md text-on-surface-variant mb-2">VOLUME (kg)</span>
+                    <div class="flex items-baseline justify-center h-full pt-1">
+                        <span class="font-headline-lg text-2xl md:text-headline-lg text-secondary font-extrabold" id="set-volume-display">400</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complete Set Action Button -->
+            <button onclick="window.workoutManager?.completeSet()" class="w-full h-16 bg-primary hover:bg-primary-container text-on-primary font-headline-md text-headline-md rounded-2xl shadow-lg hover:shadow-xl active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-2xl">check_circle</span> Complete Set
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Warm-up Timer Overlay (Modal Style) -->
+    <div id="warmup-overlay" class="fixed inset-0 z-40 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-surface-container-lowest text-on-surface rounded-2xl p-8 max-w-md w-full text-center shadow-2xl border-2 border-primary">
+            <span class="px-4 py-1.5 bg-primary-container text-on-primary-container font-label-md text-xs font-bold rounded-full uppercase tracking-wider mb-4 inline-block">
+                PRE-EXERCISE WARM-UP
+            </span>
+            <h3 class="font-headline-lg text-headline-lg font-bold mb-2">Prepare for Movement</h3>
+            <p class="font-body-md text-on-surface-variant mb-6">Mobilize joints and prepare your muscles for the upcoming set.</p>
+            
+            <div class="font-timer-display text-6xl text-primary font-extrabold my-4 tabular-nums tracking-tight timer-pulse" id="warmup-timer-display">
+                00:30
+            </div>
+
+            <div class="flex gap-4 mt-6">
+                <button onclick="window.workoutManager?.toggleWarmup()" id="warmup-pause-btn" class="flex-1 bg-surface-container-high text-on-surface font-label-md py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-surface-container transition-colors">
+                    <span class="material-symbols-outlined">pause</span> Pause
+                </button>
+                <button onclick="window.workoutManager?.skipWarmup()" class="flex-1 bg-primary text-on-primary font-label-md py-4 rounded-xl flex items-center justify-center gap-2 hover:bg-primary-container transition-colors font-bold shadow-md">
+                    <span class="material-symbols-outlined">skip_next</span> Skip to Exercise
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rest Timer Overlay / Bottom Bar (Matching Stitch Design in workout_session_fitness) -->
+    <div id="rest-overlay" class="fixed bottom-0 left-0 w-full bg-secondary text-on-secondary p-4 md:p-6 shadow-[0px_-10px_30px_rgba(31,41,55,0.25)] flex flex-col items-center justify-center z-50 rounded-t-3xl hidden animate-slide-up">
+        <div class="w-full max-w-md mx-auto flex flex-col items-center gap-2">
+            <span class="font-label-md text-label-md uppercase tracking-widest text-secondary-container font-bold" id="rest-label">REST TIMER</span>
+            <div class="font-timer-display text-5xl md:text-timer-display tabular-nums tracking-tight font-extrabold text-white" id="rest-timer-display">
+                01:00
+            </div>
+            <div class="flex gap-4 mt-2 w-full justify-center">
+                <button onclick="window.workoutManager?.toggleRest()" id="rest-pause-btn" class="bg-white text-secondary font-label-md px-6 py-3 rounded-full hover:bg-secondary-fixed transition-colors flex items-center gap-2 font-bold shadow">
+                    <span class="material-symbols-outlined">pause</span> Pause
+                </button>
+                <button onclick="window.workoutManager?.skipRest()" class="bg-secondary-container text-on-secondary-container font-label-md px-6 py-3 rounded-full hover:bg-secondary-fixed transition-colors flex items-center gap-2 font-bold shadow">
+                    <span class="material-symbols-outlined">skip_next</span> Skip Rest
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/workout.js') }}"></script>
+{% endblock %}

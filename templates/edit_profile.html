@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}FITNESS+ | Edit Profile{% endblock %}
+
+{% block content %}
+<main class="flex-grow w-full max-w-3xl mx-auto px-4 md:px-container-margin py-6 md:py-section-gap flex flex-col gap-8 pb-28 md:pb-section-gap">
+    
+    <header class="flex items-center justify-between">
+        <div>
+            <h1 class="text-headline-lg font-headline-lg font-extrabold text-on-surface mb-1">Edit Profile</h1>
+            <p class="text-body-lg text-on-surface-variant">Update your physical metrics, target goal, or training gear.</p>
+        </div>
+        <a href="{{ url_for('profile') }}" class="text-on-surface-variant hover:text-primary flex items-center gap-1 font-label-md text-sm">
+            <span class="material-symbols-outlined">arrow_back</span> Cancel
+        </a>
+    </header>
+
+    <div class="bg-surface-container-lowest rounded-2xl shadow-[0px_4px_20px_rgba(31,41,55,0.08)] p-card-padding md:p-8 border border-surface-container-low">
+        <form action="{{ url_for('edit_profile') }}" method="POST" class="space-y-6">
+            
+            <!-- Personal Info Grid -->
+            <div>
+                <h3 class="font-headline-md font-bold text-on-surface border-b border-surface-variant pb-2 mb-4">Personal Info</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-label-md text-xs text-on-surface-variant mb-1" for="name">Full Name</label>
+                        <input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 font-body-md focus:ring-2 focus:ring-primary outline-none text-on-surface" id="name" name="name" value="{{ user.name }}" required type="text">
+                    </div>
+                    <div>
+                        <label class="block font-label-md text-xs text-on-surface-variant mb-1" for="age">Age</label>
+                        <input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 font-body-md focus:ring-2 focus:ring-primary outline-none text-on-surface" id="age" name="age" value="{{ user.age }}" min="12" max="120" required type="number">
+                    </div>
+                    <div>
+                        <label class="block font-label-md text-xs text-on-surface-variant mb-1" for="height">Height (cm)</label>
+                        <input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 font-body-md focus:ring-2 focus:ring-primary outline-none text-on-surface" id="height" name="height" value="{{ user.height }}" min="50" max="300" step="0.1" required type="number">
+                    </div>
+                    <div>
+                        <label class="block font-label-md text-xs text-on-surface-variant mb-1" for="weight">Weight (kg)</label>
+                        <input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 font-body-md focus:ring-2 focus:ring-primary outline-none text-on-surface" id="weight" name="weight" value="{{ user.weight }}" min="20" max="400" step="0.1" required type="number">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Training Preferences -->
+            <div>
+                <h3 class="font-headline-md font-bold text-on-surface border-b border-surface-variant pb-2 mb-4">Goal & Preferences</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block font-label-md text-xs text-on-surface-variant mb-1" for="goal">Primary Goal</label>
+                        <select class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 font-body-md focus:ring-2 focus:ring-primary outline-none text-on-surface" id="goal" name="goal">
+                            <option value="Build Muscle" {% if user.goal == 'Build Muscle' %}selected{% endif %}>Build Muscle</option>
+                            <option value="Lose Weight" {% if user.goal == 'Lose Weight' %}selected{% endif %}>Lose Weight</option>
+                            <option value="Improve Strength" {% if user.goal == 'Improve Strength' %}selected{% endif %}>Improve Strength</option>
+                            <option value="Improve General Fitness" {% if user.goal in ['Improve General Fitness', 'Endurance'] %}selected{% endif %}>General Fitness</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block font-label-md text-xs text-on-surface-variant mb-1" for="experience">Experience Level</label>
+                        <select class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 font-body-md focus:ring-2 focus:ring-primary outline-none text-on-surface" id="experience" name="experience">
+                            <option value="Beginner" {% if user.experience == 'Beginner' %}selected{% endif %}>Beginner</option>
+                            <option value="Intermediate" {% if user.experience == 'Intermediate' %}selected{% endif %}>Intermediate</option>
+                            <option value="Advanced" {% if user.experience == 'Advanced' %}selected{% endif %}>Advanced</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block font-label-md text-xs text-on-surface-variant mb-1" for="workout_preference">Location</label>
+                        <select class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 font-body-md focus:ring-2 focus:ring-primary outline-none text-on-surface" id="workout_preference" name="workout_preference">
+                            <option value="Home" {% if user.workout_preference == 'Home' %}selected{% endif %}>Home</option>
+                            <option value="Gym" {% if user.workout_preference == 'Gym' %}selected{% endif %}>Gym</option>
+                            <option value="Both" {% if user.workout_preference == 'Both' %}selected{% endif %}>Both</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Equipment -->
+            <div>
+                <h3 class="font-headline-md font-bold text-on-surface border-b border-surface-variant pb-2 mb-4">Available Equipment</h3>
+                <div>
+                    <label class="block font-label-md text-xs text-on-surface-variant mb-1" for="equipment">Gear List (comma separated)</label>
+                    <input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 font-body-md focus:ring-2 focus:ring-primary outline-none text-on-surface" id="equipment" name="equipment" value="{{ user.equipment }}" required type="text">
+                    <p class="text-xs text-on-surface-variant mt-1">E.g., Dumbbells, Bench, Barbell, Resistance Bands, Pull-up Bar, Full Gym</p>
+                </div>
+            </div>
+
+            <!-- Save CTA -->
+            <div class="pt-4 flex gap-4">
+                <button type="submit" class="flex-1 bg-primary hover:bg-primary-container text-on-primary font-headline-md text-headline-md py-4 rounded-xl shadow-md transition-all font-bold">
+                    Save Changes
+                </button>
+                <a href="{{ url_for('profile') }}" class="px-8 py-4 bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md rounded-xl flex items-center justify-center font-bold">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+    </div>
+
+</main>
+{% endblock %}

@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}FITNESS+ | Diet Plan{% endblock %}
+
+{% block content %}
+<main class="flex-grow w-full max-w-7xl mx-auto px-4 md:px-container-margin py-6 md:py-section-gap flex flex-col gap-8 pb-28 md:pb-section-gap">
+    
+    <header class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-secondary-fixed text-on-secondary-fixed rounded-full mb-3 shadow-sm">
+                <span class="material-symbols-outlined text-[18px]">bolt</span>
+                <span class="text-xs font-label-md tracking-wider font-bold uppercase">{{ plan_title }}</span>
+            </div>
+            <h1 class="text-headline-lg font-headline-lg text-on-surface font-extrabold">Your Daily Nutrition</h1>
+            <p class="text-body-lg text-on-surface-variant">Log your meals and track your macros.</p>
+        </div>
+        <div class="flex gap-4">
+            <div class="bg-surface-container-lowest p-4 rounded-2xl shadow-[0px_4px_20px_rgba(31,41,55,0.08)] min-w-[130px] border border-surface-container-low text-center">
+                <p class="text-xs font-label-md text-tertiary uppercase">Calories</p>
+                <p class="text-headline-md font-headline-md text-primary font-extrabold mt-1">{{ total_calories }} / {{ target_calories }}</p>
+            </div>
+            <div class="bg-surface-container-lowest p-4 rounded-2xl shadow-[0px_4px_20px_rgba(31,41,55,0.08)] min-w-[130px] border border-surface-container-low text-center">
+                <p class="text-xs font-label-md text-tertiary uppercase">Protein</p>
+                <p class="text-headline-md font-headline-md text-secondary font-extrabold mt-1">{{ total_protein }} / {{ target_protein }}g</p>
+            </div>
+            <button onclick="document.getElementById('addMealModal').classList.remove('hidden')" class="bg-primary hover:bg-primary-container text-on-primary rounded-2xl px-6 font-bold shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined">add</span> Add Meal
+            </button>
+        </div>
+    </header>
+
+    <!-- Meals Grid -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {% for meal_key, logs in meals_dict.items() %}
+        <article class="bg-surface-container-lowest rounded-2xl p-6 shadow-[0px_4px_20px_rgba(31,41,55,0.08)] border border-surface-container-low flex flex-col">
+            <div class="flex justify-between items-center mb-4 pb-3 border-b border-surface-container-low">
+                <h3 class="font-headline-md text-xl font-bold text-on-surface flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">restaurant_menu</span>
+                    {{ meal_key }}
+                </h3>
+            </div>
+            <div class="flex-1">
+                {% if logs %}
+                <ul class="space-y-4">
+                    {% for item in logs %}
+                    <li class="flex items-start justify-between">
+                        <div class="flex items-start gap-2.5">
+                            <span class="material-symbols-outlined text-secondary text-lg mt-0.5">check_circle</span>
+                            <div>
+                                <p class="text-body-md font-semibold text-on-surface">{{ item.food_name }}</p>
+                                <p class="text-xs text-on-surface-variant">{{ item.calories }} kcal, {{ item.protein }}g protein</p>
+                            </div>
+                        </div>
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <div class="h-full flex flex-col items-center justify-center py-6 text-on-surface-variant opacity-70">
+                    <span class="material-symbols-outlined text-4xl mb-2">no_meals</span>
+                    <p class="text-sm font-medium">No {{ meal_key.lower() }} logged yet.</p>
+                </div>
+                {% endif %}
+            </div>
+        </article>
+        {% endfor %}
+    </section>
+
+    <!-- Add Meal Modal -->
+    <div id="addMealModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-surface-container-lowest w-full max-w-md rounded-3xl shadow-2xl border border-surface-container overflow-hidden animate-fade-in">
+            <div class="p-6 border-b border-surface-container flex justify-between items-center bg-surface-container-low">
+                <h3 class="text-headline-md font-headline-md font-bold text-on-surface">Log a Meal</h3>
+                <button onclick="document.getElementById('addMealModal').classList.add('hidden')" class="text-on-surface-variant hover:text-on-surface rounded-full p-1 transition-colors">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <form id="addMealForm" class="p-6 flex flex-col gap-5">
+                <div>
+                    <label class="block text-sm font-label-md font-bold text-on-surface mb-2">Meal Type</label>
+                    <select id="mealType" class="w-full bg-surface-container rounded-xl px-4 py-3 text-on-surface focus:outline-none focus:ring-2 focus:ring-primary border-none">
+                        <option value="Breakfast">Breakfast</option>
+                        <option value="Lunch">Lunch</option>
+                        <option value="Snack">Snack</option>
+                        <option value="Dinner">Dinner</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-label-md font-bold text-on-surface mb-2">Food Name</label>
+                    <input type="text" id="foodName" placeholder="e.g., Grilled Chicken & Rice" required class="w-full bg-surface-container rounded-xl px-4 py-3 text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary border-none">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-label-md font-bold text-on-surface mb-2">Calories</label>
+                        <input type="number" id="mealCalories" placeholder="0" required class="w-full bg-surface-container rounded-xl px-4 py-3 text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary border-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-label-md font-bold text-on-surface mb-2">Protein (g)</label>
+                        <input type="number" id="mealProtein" placeholder="0" required class="w-full bg-surface-container rounded-xl px-4 py-3 text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-primary border-none">
+                    </div>
+                </div>
+                <button type="submit" class="w-full bg-primary text-on-primary rounded-xl py-3.5 font-bold mt-2 shadow hover:bg-primary-container hover:shadow-lg transition-all">
+                    Save Meal
+                </button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('addMealForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                meal_type: document.getElementById('mealType').value,
+                food_name: document.getElementById('foodName').value,
+                calories: parseInt(document.getElementById('mealCalories').value),
+                protein: parseInt(document.getElementById('mealProtein').value)
+            };
+            
+            try {
+                const res = await fetch('/api/log-meal', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (res.ok) {
+                    window.location.reload();
+                } else {
+                    const data = await res.json();
+                    alert(data.error || 'Failed to log meal.');
+                }
+            } catch (error) {
+                console.error(error);
+                alert('An error occurred.');
+            }
+        });
+    </script>
+
+    <!-- Medical & Nutritional Disclaimer -->
+    <section class="bg-surface-container-low rounded-2xl p-5 border border-surface-container-high text-xs text-on-surface-variant flex items-center gap-3">
+        <span class="material-symbols-outlined text-secondary text-2xl">info</span>
+        <p>
+            <strong>Nutritional Disclaimer:</strong> These are general fitness suggestions and are not a substitute for professional medical or nutritional advice. Consult with a qualified healthcare provider or certified dietitian before starting any significant dietary changes.
+        </p>
+    </section>
+
+</main>
+{% endblock %}

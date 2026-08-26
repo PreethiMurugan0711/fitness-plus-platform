@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}FITNESS+ | Membership Packages{% endblock %}
+
+{% block content %}
+<main class="flex-grow w-full max-w-7xl mx-auto px-4 md:px-container-margin py-6 md:py-section-gap flex flex-col gap-10 pb-28 md:pb-section-gap">
+    
+    <!-- Hero Section -->
+    <section class="max-w-3xl mx-auto w-full text-center">
+        <span class="inline-block bg-primary-container text-on-primary-container text-xs font-label-md px-4 py-1.5 rounded-full mb-3 shadow-sm font-bold">
+            CURRENT PLAN: {{ current_user.package if current_user and current_user.package else 'FREE' }}
+        </span>
+        <h1 class="text-headline-lg md:text-display-lg font-headline-lg font-extrabold text-on-background mb-3">
+            Choose Your Fitness Plan
+        </h1>
+        <p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl mx-auto">
+            Unlock your full physical potential with structured guidance. Whether you're just starting out or smashing PRs, we have you covered.
+        </p>
+    </section>
+
+    <!-- Pricing Cards Grid -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center max-w-6xl mx-auto w-full">
+        
+        <!-- FREE TIER -->
+        <div class="bg-surface-container-lowest rounded-2xl p-8 shadow-[0px_4px_20px_rgba(31,41,55,0.08)] border border-surface-container-high hover:shadow-lg transition-all duration-300 relative overflow-hidden flex flex-col justify-between h-full">
+            <div>
+                <div class="text-left mb-6">
+                    <h3 class="text-headline-md font-headline-md text-on-surface font-bold">FREE</h3>
+                    <div class="flex items-baseline gap-1 mt-2">
+                        <span class="text-display-lg font-display-lg text-on-background font-extrabold">₹0</span>
+                        <span class="text-body-md text-on-surface-variant">/ 1 Month</span>
+                    </div>
+                    <p class="text-body-md text-on-surface-variant mt-2">Essential tools to get moving and start logging.</p>
+                </div>
+                <ul class="space-y-4 text-left mb-8">
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+                        <span class="text-body-md text-on-surface">Basic Workout Tracking</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+                        <span class="text-body-md text-on-surface">7-Day History Log</span>
+                    </li>
+                    <li class="flex items-start gap-3 opacity-40">
+                        <span class="material-symbols-outlined text-outline text-xl">close</span>
+                        <span class="text-body-md text-on-surface line-through">Advanced Analytics</span>
+                    </li>
+                    <li class="flex items-start gap-3 opacity-40">
+                        <span class="material-symbols-outlined text-outline text-xl">close</span>
+                        <span class="text-body-md text-on-surface line-through">Custom Diet Plans</span>
+                    </li>
+                </ul>
+            </div>
+            <button onclick="selectPackage('FREE', '₹0', '1 Month')" class="w-full py-4 rounded-xl border-2 border-primary text-primary font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-all font-bold">
+                {% if current_user and current_user.package == 'FREE' %}Current Plan{% else %}Start for Free{% endif %}
+            </button>
+        </div>
+
+        <!-- PRO TIER (Most Popular) -->
+        <div class="bg-primary text-on-primary rounded-2xl p-8 shadow-[0px_10px_30px_rgba(0,105,72,0.25)] md:-translate-y-4 border-2 border-primary-fixed-dim relative overflow-hidden flex flex-col justify-between h-full">
+            <div class="absolute top-0 right-0 bg-primary-fixed-dim text-on-primary-fixed font-label-md text-[11px] font-bold py-1.5 px-4 rounded-bl-xl uppercase tracking-wider">
+                MOST POPULAR
+            </div>
+            <div>
+                <div class="text-left mb-6">
+                    <h3 class="text-headline-md font-headline-md text-on-primary font-bold">PRO</h3>
+                    <div class="flex items-baseline gap-1 mt-2">
+                        <span class="text-display-lg font-display-lg text-on-primary font-extrabold">₹499</span>
+                        <span class="text-body-md text-primary-fixed-dim">/ 2 Months</span>
+                    </div>
+                    <p class="text-body-md text-primary-fixed-dim mt-2">Perfect for consistent gym-goers building habits.</p>
+                </div>
+                <ul class="space-y-4 text-left mb-8">
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-primary-fixed text-xl">check_circle</span>
+                        <span class="text-body-md text-on-primary">Unlimited Workout Tracking</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-primary-fixed text-xl">check_circle</span>
+                        <span class="text-body-md text-on-primary">Full History & Cloud Sync</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-primary-fixed text-xl">check_circle</span>
+                        <span class="text-body-md text-on-primary">Advanced Analytics & Heatmap</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-primary-fixed text-xl">check_circle</span>
+                        <span class="text-body-md text-on-primary">Custom Nutritional Targets</span>
+                    </li>
+                </ul>
+            </div>
+            <button onclick="selectPackage('PRO', '₹499', '2 Months')" class="w-full py-4 rounded-xl bg-white text-primary font-label-md text-label-md hover:bg-surface-container-low transition-all font-extrabold shadow-md">
+                {% if current_user and current_user.package == 'PRO' %}Current Plan{% else %}Upgrade to Pro{% endif %}
+            </button>
+        </div>
+
+        <!-- PREMIUM TIER -->
+        <div class="bg-surface-container-lowest rounded-2xl p-8 shadow-[0px_4px_20px_rgba(31,41,55,0.08)] border border-surface-container-high hover:shadow-lg transition-all duration-300 relative overflow-hidden flex flex-col justify-between h-full">
+            <div>
+                <div class="text-left mb-6">
+                    <h3 class="text-headline-md font-headline-md text-on-surface font-bold">PREMIUM</h3>
+                    <div class="flex items-baseline gap-1 mt-2">
+                        <span class="text-display-lg font-display-lg text-on-background font-extrabold">₹999</span>
+                        <span class="text-body-md text-on-surface-variant">/ 3 Months</span>
+                    </div>
+                    <p class="text-body-md text-on-surface-variant mt-2">The ultimate complete body transformation toolkit.</p>
+                </div>
+                <ul class="space-y-4 text-left mb-8">
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+                        <span class="text-body-md text-on-surface">Everything in PRO Plan</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+                        <span class="text-body-md text-on-surface">Custom Diet & Macro Plans</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+                        <span class="text-body-md text-on-surface">1-on-1 Expert Guidance</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+                        <span class="text-body-md text-on-surface">VIP Priority Milestone Rewards</span>
+                    </li>
+                </ul>
+            </div>
+            <button onclick="selectPackage('PREMIUM', '₹999', '3 Months')" class="w-full py-4 rounded-xl border-2 border-primary text-primary font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-all font-bold">
+                {% if current_user and current_user.package == 'PREMIUM' %}Current Plan{% else %}Get Premium{% endif %}
+            </button>
+        </div>
+
+    </section>
+
+</main>
+{% endblock %}

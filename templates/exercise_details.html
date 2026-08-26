@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}FITNESS+ | {{ exercise.name }}{% endblock %}
+
+{% block content %}
+<main class="flex-grow w-full max-w-4xl mx-auto px-4 md:px-container-margin py-6 md:py-section-gap flex flex-col gap-8 pb-28 md:pb-section-gap">
+    
+    <header class="flex items-center justify-between">
+        <a href="{{ url_for('workout') }}" class="text-on-surface-variant hover:text-primary flex items-center gap-1 font-label-md text-sm">
+            <span class="material-symbols-outlined">arrow_back</span> Back to Library
+        </a>
+        <span class="px-3 py-1 bg-surface-container-low text-on-surface text-xs font-label-md rounded-full font-bold">
+            {{ exercise.category }}
+        </span>
+    </header>
+
+    <div class="bg-surface-container-lowest rounded-2xl shadow-[0px_4px_20px_rgba(31,41,55,0.08)] overflow-hidden border border-surface-container-low">
+        
+        <!-- Large Visual Banner -->
+        <div class="w-full h-72 md:h-80 bg-surface-container-low overflow-hidden relative">
+            <img class="w-full h-full object-cover" src="{{ exercise.image }}" alt="{{ exercise.name }}" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+            <div class="absolute bottom-4 left-6 flex flex-wrap gap-2">
+                <span class="bg-primary-container text-on-primary-container font-label-md text-xs px-3.5 py-1.5 rounded-full flex items-center gap-1 font-bold shadow-sm">
+                    <span class="material-symbols-outlined text-[15px]">target</span> {{ exercise.target_muscle }}
+                </span>
+                <span class="bg-white/90 text-on-surface font-label-md text-xs px-3.5 py-1.5 rounded-full flex items-center gap-1 font-bold shadow-sm backdrop-blur-sm">
+                    <span class="material-symbols-outlined text-[15px]">fitness_center</span> {{ exercise.equipment }}
+                </span>
+            </div>
+        </div>
+
+        <div class="p-6 md:p-8 flex flex-col gap-6">
+            <div>
+                <h1 class="text-3xl md:text-headline-lg font-headline-lg font-extrabold text-on-surface mb-3">{{ exercise.name }}</h1>
+                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">{{ exercise.description }}</p>
+            </div>
+
+            <!-- Instructions -->
+            <div>
+                <h3 class="font-headline-md font-bold text-on-surface mb-4">Instructions</h3>
+                <ol class="list-decimal list-inside font-body-md text-on-surface-variant space-y-2.5 bg-surface-container-low p-5 rounded-2xl">
+                    {% for inst in exercise.instructions %}
+                    <li class="leading-relaxed"><span class="text-on-surface font-medium">{{ inst }}</span></li>
+                    {% endfor %}
+                </ol>
+            </div>
+
+            <!-- Recommended Volume -->
+            <div>
+                <h3 class="font-headline-md font-bold text-on-surface mb-3">Recommended Volume</h3>
+                <div class="grid grid-cols-3 gap-4 text-center">
+                    <div class="bg-surface-container-low p-4 rounded-xl">
+                        <span class="block text-xs font-label-md text-on-surface-variant uppercase mb-1">Sets</span>
+                        <span class="font-headline-md text-primary font-extrabold">{{ exercise.default_sets }}</span>
+                    </div>
+                    <div class="bg-surface-container-low p-4 rounded-xl">
+                        <span class="block text-xs font-label-md text-on-surface-variant uppercase mb-1">Reps</span>
+                        <span class="font-headline-md text-primary font-extrabold">{{ exercise.default_reps }}</span>
+                    </div>
+                    <div class="bg-surface-container-low p-4 rounded-xl">
+                        <span class="block text-xs font-label-md text-on-surface-variant uppercase mb-1">Rest</span>
+                        <span class="font-headline-md text-secondary font-extrabold">{{ exercise.default_rest }}s</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="pt-4 border-t border-surface-container flex flex-col sm:flex-row gap-4">
+                <a href="{{ url_for('start_workout', exercise=exercise.id) }}" class="flex-1 bg-primary hover:bg-primary-container text-on-primary font-headline-md text-headline-md h-[64px] rounded-xl flex items-center justify-center gap-2 transition-all shadow-md font-bold">
+                    <span class="material-symbols-outlined text-2xl">play_circle</span> Start This Exercise
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</main>
+{% endblock %}

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>{% block title %}FITNESS+ | Build Your Stronger Self{% endblock %}</title>
+
+    <!-- Tailwind CSS with Stitch Theme Configuration -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+              "primary": "#006948",
+              "primary-container": "#00855d",
+              "on-primary": "#ffffff",
+              "on-primary-container": "#f5fff7",
+              "primary-fixed": "#85f8c4",
+              "primary-fixed-dim": "#68dba9",
+              "on-primary-fixed": "#002114",
+              "on-primary-fixed-variant": "#005137",
+              "secondary": "#006780",
+              "secondary-container": "#76dcff",
+              "on-secondary": "#ffffff",
+              "on-secondary-container": "#006077",
+              "secondary-fixed": "#b7eaff",
+              "secondary-fixed-dim": "#6cd3f7",
+              "tertiary": "#525d6c",
+              "tertiary-container": "#6b7586",
+              "on-tertiary": "#ffffff",
+              "on-tertiary-container": "#fdfcff",
+              "tertiary-fixed": "#d9e3f6",
+              "tertiary-fixed-dim": "#bdc7d9",
+              "background": "#f8f9fa",
+              "on-background": "#191c1d",
+              "surface": "#f8f9fa",
+              "surface-bright": "#f8f9fa",
+              "surface-dim": "#d9dadb",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-low": "#f3f4f5",
+              "surface-container": "#edeeef",
+              "surface-container-high": "#e7e8e9",
+              "surface-container-highest": "#e1e3e4",
+              "on-surface": "#191c1d",
+              "on-surface-variant": "#3d4a42",
+              "outline": "#6d7a72",
+              "outline-variant": "#bccac0",
+              "error": "#ba1a1a",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6",
+              "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+              "DEFAULT": "0.5rem",
+              "lg": "0.75rem",
+              "xl": "1.25rem",
+              "2xl": "1.5rem",
+              "full": "9999px"
+            },
+            "spacing": {
+              "gutter": "16px",
+              "section-gap": "48px",
+              "card-padding": "20px",
+              "base": "8px",
+              "container-margin": "24px"
+            },
+            "fontFamily": {
+              "sans": ["Inter", "sans-serif"],
+              "headline-lg": ["Inter", "sans-serif"],
+              "headline-md": ["Inter", "sans-serif"],
+              "display-lg": ["Inter", "sans-serif"],
+              "body-lg": ["Inter", "sans-serif"],
+              "body-md": ["Inter", "sans-serif"],
+              "label-md": ["Inter", "sans-serif"],
+              "timer-display": ["Inter", "sans-serif"]
+            },
+            "fontSize": {
+              "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+              "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+              "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+              "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+              "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+              "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+              "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+              "timer-display": ["64px", { "lineHeight": "64px", "fontWeight": "800" }]
+            }
+          }
+        }
+      }
+    </script>
+    <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="bg-background text-on-background antialiased min-h-screen flex flex-col font-body-md selection:bg-primary-container selection:text-on-primary-container">
+
+    <!-- Flash Messages Container -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-md">
+          {% for category, message in messages %}
+            <div class="flash-message p-4 rounded-xl shadow-lg flex items-center gap-3 transition-all duration-300 font-label-md {% if category == 'error' %}bg-error text-on-error{% else %}bg-primary text-on-primary{% endif %}">
+              <span class="material-symbols-outlined">{% if category == 'error' %}error{% else %}check_circle{% endif %}</span>
+              <span>{{ message }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block body_content %}
+    <!-- Default Shell with Navigation for logged-in pages -->
+    {% if current_user and request.endpoint not in ['onboarding', 'personalized_result', 'start_workout', 'workout_complete', 'login', 'register'] %}
+    
+    <!-- TopNavBar (Web Desktop) -->
+    <header class="bg-surface text-primary border-b border-surface-container-high shadow-sm hidden md:flex justify-between items-center w-full px-container-margin py-4 max-w-7xl mx-auto z-40 sticky top-0">
+        <a href="{{ url_for('dashboard') }}" class="text-headline-md font-extrabold text-primary tracking-tight flex items-center gap-2">
+            <span class="material-symbols-outlined text-3xl">bolt</span> FITNESS+
+        </a>
+        <nav class="flex gap-8">
+            <a class="{% if request.endpoint == 'dashboard' %}text-primary font-bold border-b-2 border-primary{% else %}text-on-surface-variant hover:text-primary{% endif %} pb-1 transition-colors" href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a class="{% if request.endpoint in ['workout', 'start_workout'] %}text-primary font-bold border-b-2 border-primary{% else %}text-on-surface-variant hover:text-primary{% endif %} pb-1 transition-colors" href="{{ url_for('workout') }}">Workout</a>
+            <a class="{% if request.endpoint == 'diet' %}text-primary font-bold border-b-2 border-primary{% else %}text-on-surface-variant hover:text-primary{% endif %} pb-1 transition-colors" href="{{ url_for('diet') }}">Diet</a>
+            <a class="{% if request.endpoint == 'progress' %}text-primary font-bold border-b-2 border-primary{% else %}text-on-surface-variant hover:text-primary{% endif %} pb-1 transition-colors" href="{{ url_for('progress') }}">Progress</a>
+            <a class="{% if request.endpoint == 'packages' %}text-primary font-bold border-b-2 border-primary{% else %}text-on-surface-variant hover:text-primary{% endif %} pb-1 transition-colors" href="{{ url_for('packages') }}">Packages</a>
+        </nav>
+        <div class="flex items-center gap-4">
+            <a href="{{ url_for('workout_history') }}" title="Workout History" class="text-on-surface-variant hover:text-primary transition-colors p-2 rounded-full hover:bg-surface-container-low">
+                <span class="material-symbols-outlined">history</span>
+            </a>
+            <a href="{{ url_for('profile') }}" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container font-bold flex items-center justify-center border-2 border-primary shadow-sm group-hover:scale-105 transition-transform">
+                    {{ current_user.name[0]|upper if current_user.name else 'U' }}
+                </div>
+            </a>
+            <a href="{{ url_for('logout') }}" title="Logout" class="text-on-surface-variant hover:text-error transition-colors p-2 rounded-full hover:bg-error-container">
+                <span class="material-symbols-outlined">logout</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Mobile Header (Mobile Top Navigation) -->
+    <header class="bg-surface sticky top-0 z-40 px-gutter py-4 flex justify-between items-center shadow-sm border-b border-surface-container-high md:hidden">
+        <a href="{{ url_for('dashboard') }}" class="text-headline-md font-extrabold text-primary tracking-tight">FITNESS+</a>
+        <div class="flex items-center gap-3">
+            <a href="{{ url_for('workout_history') }}" class="text-on-surface-variant p-2 rounded-full hover:bg-surface-container-low">
+                <span class="material-symbols-outlined">history</span>
+            </a>
+            <a href="{{ url_for('profile') }}" class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container font-bold flex items-center justify-center border-2 border-primary">
+                {{ current_user.name[0]|upper if current_user.name else 'U' }}
+            </a>
+            <a href="{{ url_for('logout') }}" title="Logout" class="text-on-surface-variant p-2 rounded-full hover:bg-error-container hover:text-error transition-colors">
+                <span class="material-symbols-outlined text-[20px]">logout</span>
+            </a>
+        </div>
+    </header>
+    {% endif %}
+
+    <!-- Main Content Injection -->
+    {% block content %}{% endblock %}
+
+    {% if current_user and request.endpoint not in ['onboarding', 'personalized_result', 'start_workout', 'workout_complete', 'login', 'register'] %}
+    <!-- BottomNavBar (Mobile) -->
+    <nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 pb-5 pt-2 shadow-[0px_-4px_20px_rgba(31,41,55,0.08)] bg-surface border-t border-surface-container-high rounded-t-2xl">
+        <a class="flex flex-col items-center justify-center p-2 rounded-xl transition-all {% if request.endpoint == 'dashboard' %}bg-primary-container text-on-primary-container px-4 font-bold scale-105{% else %}text-on-surface-variant{% endif %}" href="{{ url_for('dashboard') }}">
+            <span class="material-symbols-outlined text-[22px]">home</span>
+            <span class="text-[10px] font-label-md mt-0.5">Home</span>
+        </a>
+        <a class="flex flex-col items-center justify-center p-2 rounded-xl transition-all {% if request.endpoint in ['workout', 'start_workout'] %}bg-primary-container text-on-primary-container px-4 font-bold scale-105{% else %}text-on-surface-variant{% endif %}" href="{{ url_for('workout') }}">
+            <span class="material-symbols-outlined text-[22px]">fitness_center</span>
+            <span class="text-[10px] font-label-md mt-0.5">Workout</span>
+        </a>
+        <a class="flex flex-col items-center justify-center p-2 rounded-xl transition-all {% if request.endpoint == 'diet' %}bg-primary-container text-on-primary-container px-4 font-bold scale-105{% else %}text-on-surface-variant{% endif %}" href="{{ url_for('diet') }}">
+            <span class="material-symbols-outlined text-[22px]">restaurant</span>
+            <span class="text-[10px] font-label-md mt-0.5">Diet</span>
+        </a>
+        <a class="flex flex-col items-center justify-center p-2 rounded-xl transition-all {% if request.endpoint == 'progress' %}bg-primary-container text-on-primary-container px-4 font-bold scale-105{% else %}text-on-surface-variant{% endif %}" href="{{ url_for('progress') }}">
+            <span class="material-symbols-outlined text-[22px]">insights</span>
+            <span class="text-[10px] font-label-md mt-0.5">Progress</span>
+        </a>
+        <a class="flex flex-col items-center justify-center p-2 rounded-xl transition-all {% if request.endpoint == 'profile' %}bg-primary-container text-on-primary-container px-4 font-bold scale-105{% else %}text-on-surface-variant{% endif %}" href="{{ url_for('profile') }}">
+            <span class="material-symbols-outlined text-[22px]">person</span>
+            <span class="text-[10px] font-label-md mt-0.5">Profile</span>
+        </a>
+    </nav>
+    {% endif %}
+
+    {% endblock %}
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/timer.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

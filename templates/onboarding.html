@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}FITNESS+ | Onboarding{% endblock %}
+
+{% block body_content %}
+<div class="bg-background text-on-background antialiased min-h-screen flex flex-col items-center justify-center py-section-gap px-container-margin">
+
+    <!-- Progress Indicator -->
+    <div class="w-full max-w-2xl mb-8">
+        <div class="flex justify-between items-center mb-2">
+            <span class="font-label-md text-label-md text-primary">Step 1 of 5</span>
+            <span class="font-label-md text-label-md text-on-surface-variant">Profile Setup</span>
+        </div>
+        <div class="h-3 w-full bg-surface-variant rounded-full overflow-hidden">
+            <div class="h-full bg-primary rounded-full transition-all duration-500 w-1/5" id="progress-bar-indicator"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="text-center mb-section-gap">
+        <h1 class="font-display-lg text-display-lg text-on-background mb-4">Build Your Stronger Self</h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto">Tell us about yourself and we'll create a fitness plan tailored to your goals.</p>
+    </header>
+
+    <!-- Form Container -->
+    <main class="w-full max-w-2xl bg-surface-container-lowest rounded-2xl shadow-[0px_4px_20px_rgba(31,41,55,0.08)] p-card-padding md:p-[40px]">
+        <form action="{{ url_for('create_profile') }}" method="POST" id="onboarding-form">
+            <!-- Section 1: Personal Info -->
+            <section class="space-y-6 mb-section-gap">
+                <h2 class="font-headline-md text-headline-md text-on-surface border-b border-surface-variant pb-2">Personal Info</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="fullName">Full Name</label>
+                        <input class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 font-body-md text-body-md focus:ring-2 focus:ring-primary outline-none text-on-surface placeholder-on-surface-variant/50" id="fullName" name="fullName" placeholder="Alex Morgan" required type="text">
+                    </div>
+                    <div>
+                        <label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="age">Age</label>
+                        <input class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 font-body-md text-body-md focus:ring-2 focus:ring-primary outline-none text-on-surface placeholder-on-surface-variant/50" id="age" name="age" placeholder="28" min="12" max="120" required type="number">
+                    </div>
+                    <div>
+                        <label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="height">Height (cm)</label>
+                        <input class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 font-body-md text-body-md focus:ring-2 focus:ring-primary outline-none text-on-surface placeholder-on-surface-variant/50" id="height" name="height" placeholder="180" min="50" max="300" required type="number" step="0.1">
+                    </div>
+                    <div>
+                        <label class="block font-label-md text-label-md text-on-surface-variant mb-1" for="weight">Weight (kg)</label>
+                        <input class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 font-body-md text-body-md focus:ring-2 focus:ring-primary outline-none text-on-surface placeholder-on-surface-variant/50" id="weight" name="weight" placeholder="75" min="20" max="400" required type="number" step="0.1">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Goal Selection -->
+            <section class="mb-section-gap">
+                <h2 class="font-headline-md text-headline-md text-on-surface border-b border-surface-variant pb-2 mb-6">Primary Goal</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <label class="cursor-pointer relative">
+                        <input class="peer sr-only" name="goal" type="radio" value="Lose Weight">
+                        <div class="flex flex-col items-center justify-center p-6 bg-surface-container-low rounded-xl border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-container peer-checked:text-on-primary-container transition-all hover:bg-surface-container-high text-on-surface-variant">
+                            <span class="material-symbols-outlined text-4xl mb-2">monitor_weight</span>
+                            <span class="font-label-md text-label-md text-center">Lose Weight</span>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer relative">
+                        <input checked="" class="peer sr-only" name="goal" type="radio" value="Build Muscle">
+                        <div class="flex flex-col items-center justify-center p-6 bg-surface-container-low rounded-xl border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-container peer-checked:text-on-primary-container transition-all hover:bg-surface-container-high text-on-surface-variant">
+                            <span class="material-symbols-outlined text-4xl mb-2">fitness_center</span>
+                            <span class="font-label-md text-label-md text-center">Build Muscle</span>
+                        </div>
+                    </label>
+                    <label class="cursor-pointer relative">
+                        <input class="peer sr-only" name="goal" type="radio" value="Improve Strength">
+                        <div class="flex flex-col items-center justify-center p-6 bg-surface-container-low rounded-xl border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-container peer-checked:text-on-primary-container transition-all hover:bg-surface-container-high text-on-surface-variant">
+                            <span class="material-symbols-outlined text-4xl mb-2">directions_run</span>
+                            <span class="font-label-md text-label-md text-center">Improve Strength</span>
+                        </div>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Section 3: Experience Level -->
+            <section class="mb-section-gap">
+                <h2 class="font-headline-md text-headline-md text-on-surface border-b border-surface-variant pb-2 mb-6">Experience Level</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <label class="cursor-pointer">
+                        <input class="peer sr-only" name="experience" type="radio" value="Beginner">
+                        <div class="text-center p-4 bg-surface-container-low rounded-xl border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-container peer-checked:text-on-primary-container transition-all hover:bg-surface-container-high font-label-md text-label-md text-on-surface-variant">
+                            Beginner
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input checked="" class="peer sr-only" name="experience" type="radio" value="Intermediate">
+                        <div class="text-center p-4 bg-surface-container-low rounded-xl border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-container peer-checked:text-on-primary-container transition-all hover:bg-surface-container-high font-label-md text-label-md text-on-surface-variant">
+                            Intermediate
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input class="peer sr-only" name="experience" type="radio" value="Advanced">
+                        <div class="text-center p-4 bg-surface-container-low rounded-xl border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-container peer-checked:text-on-primary-container transition-all hover:bg-surface-container-high font-label-md text-label-md text-on-surface-variant">
+                            Advanced
+                        </div>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Section 4: Workout Preference -->
+            <section class="mb-section-gap">
+                <h2 class="font-headline-md text-headline-md text-on-surface border-b border-surface-variant pb-2 mb-6">Workout Location</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <label class="cursor-pointer">
+                        <input checked="" class="peer sr-only" name="location" type="radio" value="Home">
+                        <div class="flex items-center justify-center gap-2 p-4 bg-surface-container-low rounded-xl border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-container peer-checked:text-on-primary-container transition-all hover:bg-surface-container-high font-label-md text-label-md text-on-surface-variant">
+                            <span class="material-symbols-outlined">home</span> Home
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input class="peer sr-only" name="location" type="radio" value="Gym">
+                        <div class="flex items-center justify-center gap-2 p-4 bg-surface-container-low rounded-xl border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-container peer-checked:text-on-primary-container transition-all hover:bg-surface-container-high font-label-md text-label-md text-on-surface-variant">
+                            <span class="material-symbols-outlined">domain</span> Gym
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input class="peer sr-only" name="location" type="radio" value="Both">
+                        <div class="flex items-center justify-center gap-2 p-4 bg-surface-container-low rounded-xl border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary-container peer-checked:text-on-primary-container transition-all hover:bg-surface-container-high font-label-md text-label-md text-on-surface-variant">
+                            <span class="material-symbols-outlined">sync_alt</span> Both
+                        </div>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Section 5: Available Equipment -->
+            <section class="mb-section-gap">
+                <h2 class="font-headline-md text-headline-md text-on-surface border-b border-surface-variant pb-2 mb-6">Available Equipment</h2>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input checked class="accent-primary w-5 h-5 rounded cursor-pointer" type="checkbox" name="equipment" value="Dumbbells">
+                        <span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Dumbbells</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input checked class="accent-primary w-5 h-5 rounded cursor-pointer" type="checkbox" name="equipment" value="Bench">
+                        <span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Bench</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input checked class="accent-primary w-5 h-5 rounded cursor-pointer" type="checkbox" name="equipment" value="Barbell">
+                        <span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Barbell</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input class="accent-primary w-5 h-5 rounded cursor-pointer" type="checkbox" name="equipment" value="Resistance Bands">
+                        <span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Resistance Bands</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input class="accent-primary w-5 h-5 rounded cursor-pointer" type="checkbox" name="equipment" value="Pull-up Bar">
+                        <span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Pull-up Bar</span>
+                    </label>
+                    <label class="flex items-center gap-3 cursor-pointer group">
+                        <input class="accent-primary w-5 h-5 rounded cursor-pointer" type="checkbox" name="equipment" value="Full Gym">
+                        <span class="font-body-md text-body-md text-on-surface group-hover:text-primary transition-colors">Full Gym</span>
+                    </label>
+                </div>
+            </section>
+
+            <!-- CTA -->
+            <div class="mt-8">
+                <button class="w-full h-16 bg-primary text-on-primary font-headline-md text-headline-md rounded-xl shadow-[0px_10px_30px_rgba(31,41,55,0.12)] hover:scale-[1.02] transition-transform duration-200 flex items-center justify-center gap-2" type="submit">
+                    Create My Fitness Plan
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                </button>
+            </div>
+        </form>
+    </main>
+</div>
+{% endblock %}

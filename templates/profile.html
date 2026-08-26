@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+
+{% block title %}FITNESS+ | Profile{% endblock %}
+
+{% block content %}
+<main class="flex-grow w-full max-w-7xl mx-auto px-4 md:px-container-margin py-6 md:py-section-gap flex flex-col gap-8 pb-28 md:pb-section-gap">
+    
+    <!-- Profile Header Card -->
+    <section class="flex flex-col md:flex-row items-center md:items-start gap-8 bg-surface-container-lowest p-6 md:p-8 rounded-2xl shadow-[0px_4px_20px_rgba(31,41,55,0.08)] border border-surface-container-low">
+        <div class="relative">
+            <div class="w-32 h-32 md:w-36 md:h-36 rounded-full overflow-hidden border-4 border-primary shadow-lg bg-primary-container flex items-center justify-center">
+                <img src="/static/images/profile_user.png" alt="{{ user.name }}" class="w-full h-full object-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <span style="display: none;" class="w-full h-full text-on-primary-container font-extrabold text-5xl items-center justify-center">
+                    {{ user.name[0]|upper if user.name else 'U' }}
+                </span>
+            </div>
+            <a href="{{ url_for('edit_profile') }}" class="absolute bottom-0 right-0 bg-primary text-on-primary w-10 h-10 rounded-full flex items-center justify-center shadow-md hover:scale-105 transition-transform" title="Edit Profile">
+                <span class="material-symbols-outlined text-lg">edit</span>
+            </a>
+        </div>
+        
+        <div class="flex flex-col items-center md:items-start text-center md:text-left flex-1">
+            <div class="flex flex-wrap items-center gap-3 mb-1">
+                <h1 class="text-3xl md:text-display-lg font-display-lg text-on-surface font-extrabold">{{ user.name }}</h1>
+                <span class="px-3 py-1 bg-primary-container text-on-primary-container text-xs font-label-md rounded-full font-bold">
+                    {{ user.package or 'FREE' }} MEMBER
+                </span>
+            </div>
+            <p class="text-body-lg font-body-lg text-on-surface-variant flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary text-xl">fitness_center</span>
+                Primary Goal: <strong class="text-on-surface">{{ user.goal }}</strong>
+            </p>
+            <div class="mt-6 flex flex-wrap gap-4">
+                <a href="{{ url_for('edit_profile') }}" class="bg-primary hover:bg-primary-container text-on-primary px-8 py-3 rounded-xl text-label-md font-label-md transition-all shadow-md font-bold inline-flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">tune</span> Edit Profile
+                </a>
+                <a href="{{ url_for('workout_history') }}" class="bg-surface-container-low hover:bg-surface-container-high text-on-surface px-6 py-3 rounded-xl text-label-md font-label-md transition-all font-bold inline-flex items-center gap-2">
+                    <span class="material-symbols-outlined text-lg">history</span> View History
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personal Metrics Bento Grid -->
+    <section>
+        <h3 class="text-headline-md font-headline-md text-on-surface font-bold mb-4">Physical Metrics & Profile</h3>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            <!-- Age -->
+            <div class="bg-surface-container-lowest rounded-2xl p-5 shadow-[0px_4px_20px_rgba(31,41,55,0.08)] flex flex-col items-center justify-center text-center border border-surface-container-low">
+                <span class="material-symbols-outlined text-tertiary mb-1">cake</span>
+                <p class="text-xs font-label-md text-on-surface-variant uppercase">Age</p>
+                <p class="text-headline-md font-headline-md text-on-surface font-extrabold mt-1">{{ user.age }}</p>
+            </div>
+
+            <!-- Height -->
+            <div class="bg-surface-container-lowest rounded-2xl p-5 shadow-[0px_4px_20px_rgba(31,41,55,0.08)] flex flex-col items-center justify-center text-center border border-surface-container-low">
+                <span class="material-symbols-outlined text-tertiary mb-1">height</span>
+                <p class="text-xs font-label-md text-on-surface-variant uppercase">Height</p>
+                <p class="text-headline-md font-headline-md text-on-surface font-extrabold mt-1">{{ user.height }}<span class="text-xs font-normal ml-0.5">cm</span></p>
+            </div>
+
+            <!-- Weight -->
+            <div class="bg-surface-container-lowest rounded-2xl p-5 shadow-[0px_4px_20px_rgba(31,41,55,0.08)] flex flex-col items-center justify-center text-center border border-surface-container-low">
+                <span class="material-symbols-outlined text-tertiary mb-1">monitor_weight</span>
+                <p class="text-xs font-label-md text-on-surface-variant uppercase">Weight</p>
+                <p class="text-headline-md font-headline-md text-on-surface font-extrabold mt-1">{{ user.weight }}<span class="text-xs font-normal ml-0.5">kg</span></p>
+            </div>
+
+            <!-- BMI -->
+            <div class="bg-surface-container-lowest rounded-2xl p-5 shadow-[0px_4px_20px_rgba(31,41,55,0.08)] flex flex-col items-center justify-center text-center border border-surface-container-low">
+                <span class="material-symbols-outlined text-primary mb-1">speed</span>
+                <p class="text-xs font-label-md text-on-surface-variant uppercase">BMI</p>
+                <p class="text-headline-md font-headline-md text-primary font-extrabold mt-1">{{ user.bmi }}</p>
+                <span class="text-[11px] text-primary font-bold">{{ user.bmi_category }}</span>
+            </div>
+
+            <!-- Experience -->
+            <div class="bg-surface-container-lowest rounded-2xl p-5 shadow-[0px_4px_20px_rgba(31,41,55,0.08)] flex flex-col items-center justify-center text-center border border-surface-container-low">
+                <span class="material-symbols-outlined text-secondary mb-1">trending_up</span>
+                <p class="text-xs font-label-md text-on-surface-variant uppercase">Experience</p>
+                <p class="text-headline-md font-headline-md text-on-surface font-extrabold mt-1 text-base">{{ user.experience }}</p>
+            </div>
+
+            <!-- Preference -->
+            <div class="bg-surface-container-lowest rounded-2xl p-5 shadow-[0px_4px_20px_rgba(31,41,55,0.08)] flex flex-col items-center justify-center text-center border border-surface-container-low">
+                <span class="material-symbols-outlined text-secondary mb-1">location_on</span>
+                <p class="text-xs font-label-md text-on-surface-variant uppercase">Location</p>
+                <p class="text-headline-md font-headline-md text-on-surface font-extrabold mt-1 text-base">{{ user.workout_preference }}</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consistency & Equipment Section -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Streak Stats -->
+        <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-[0px_4px_20px_rgba(31,41,55,0.08)] border border-surface-container-low">
+            <h3 class="font-headline-md font-bold text-on-surface mb-4 flex items-center gap-2">
+                <span class="text-2xl">🔥</span> Consistency Breakdown
+            </h3>
+            <div class="grid grid-cols-3 gap-4 text-center">
+                <div class="bg-surface-container-low p-4 rounded-xl">
+                    <p class="text-xs font-label-md text-on-surface-variant uppercase">Current Streak</p>
+                    <p class="text-headline-lg text-primary font-extrabold mt-1">{{ streaks.current_streak }}d</p>
+                </div>
+                <div class="bg-surface-container-low p-4 rounded-xl">
+                    <p class="text-xs font-label-md text-on-surface-variant uppercase">Longest Streak</p>
+                    <p class="text-headline-lg text-secondary font-extrabold mt-1">{{ streaks.longest_streak }}d</p>
+                </div>
+                <div class="bg-surface-container-low p-4 rounded-xl">
+                    <p class="text-xs font-label-md text-on-surface-variant uppercase">Total Days</p>
+                    <p class="text-headline-lg text-on-surface font-extrabold mt-1">{{ streaks.total_workout_days }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Available Equipment -->
+        <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-[0px_4px_20px_rgba(31,41,55,0.08)] border border-surface-container-low flex flex-col justify-between">
+            <div>
+                <h3 class="font-headline-md font-bold text-on-surface mb-2 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-primary">fitness_center</span> Available Gear
+                </h3>
+                <p class="text-body-md text-on-surface-variant text-sm mb-4">Equipment used to generate your tailored exercise pool.</p>
+                <div class="flex flex-wrap gap-2">
+                    {% for item in user.equipment.split(',') %}
+                    <span class="px-3.5 py-1.5 bg-surface-container text-on-surface text-xs font-label-md rounded-xl flex items-center gap-1.5 font-semibold">
+                        <span class="material-symbols-outlined text-primary text-sm">check</span> {{ item.strip() }}
+                    </span>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="pt-4 mt-4 border-t border-surface-container text-xs text-on-surface-variant flex justify-between items-center">
+                <span>Member since: {{ user.created_at[:10] if user.created_at else 'Recent' }}</span>
+                <a href="{{ url_for('edit_profile') }}" class="text-primary font-bold hover:underline">Update Gear</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+{% endblock %}

@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}FITNESS+ | Workout History{% endblock %}
+
+{% block content %}
+<main class="flex-grow w-full max-w-7xl mx-auto px-4 md:px-container-margin py-6 md:py-section-gap flex flex-col gap-8 pb-28 md:pb-section-gap">
+    
+    <header class="flex justify-between items-center">
+        <div>
+            <h1 class="text-headline-lg font-headline-lg font-extrabold text-on-surface mb-1">Workout History</h1>
+            <p class="text-body-lg text-on-surface-variant">Log of all your past training sessions and total volume lifted.</p>
+        </div>
+        <a href="{{ url_for('start_workout') }}" class="bg-primary hover:bg-primary-container text-on-primary px-6 py-3 rounded-xl font-label-md font-bold transition-all flex items-center gap-2 shadow">
+            <span class="material-symbols-outlined">add</span> New Workout
+        </a>
+    </header>
+
+    {% if sessions %}
+    <div class="bg-surface-container-lowest rounded-2xl shadow-[0px_4px_20px_rgba(31,41,55,0.08)] overflow-hidden border border-surface-container-low">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-surface-container-low text-xs font-label-md text-on-surface-variant uppercase border-b border-surface-container">
+                        <th class="py-4 px-6">Date</th>
+                        <th class="py-4 px-6">Workout</th>
+                        <th class="py-4 px-6">Sets</th>
+                        <th class="py-4 px-6">Reps</th>
+                        <th class="py-4 px-6">Volume</th>
+                        <th class="py-4 px-6">Duration</th>
+                        <th class="py-4 px-6">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-surface-container text-body-md font-medium text-on-surface">
+                    {% for s in sessions %}
+                    <tr class="hover:bg-surface-container-low transition-colors">
+                        <td class="py-4 px-6 text-sm text-on-surface-variant">{{ s.date }}</td>
+                        <td class="py-4 px-6 font-bold text-on-surface">{{ s.workout_name }}</td>
+                        <td class="py-4 px-6">{{ s.total_sets }}</td>
+                        <td class="py-4 px-6">{{ s.total_reps }}</td>
+                        <td class="py-4 px-6 font-semibold text-primary">{{ "{:,}".format(s.total_volume|int) }} kg</td>
+                        <td class="py-4 px-6 text-sm text-on-surface-variant">{{ s.duration }} mins</td>
+                        <td class="py-4 px-6">
+                            <span class="px-3 py-1 bg-primary-container text-on-primary-container text-xs font-label-md rounded-full font-bold inline-flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[13px]">check</span> Completed
+                            </span>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <!-- Empty State -->
+    <div class="bg-surface-container-lowest rounded-2xl p-12 text-center border border-surface-container-low shadow-[0px_4px_20px_rgba(31,41,55,0.08)] max-w-lg mx-auto">
+        <div class="w-20 h-20 rounded-full bg-surface-container-low text-primary flex items-center justify-center mx-auto mb-4">
+            <span class="material-symbols-outlined text-4xl">fitness_center</span>
+        </div>
+        <h3 class="text-headline-md font-bold text-on-surface mb-2">No Workouts Logged Yet</h3>
+        <p class="text-body-md text-on-surface-variant mb-6">Complete your first workout to start tracking your volume, consistency, and progress history.</p>
+        <a href="{{ url_for('start_workout') }}" class="bg-primary hover:bg-primary-container text-on-primary px-8 py-4 rounded-xl font-label-md font-bold transition-all inline-flex items-center gap-2 shadow-md">
+            <span class="material-symbols-outlined">play_circle</span> Start Your First Workout
+        </a>
+    </div>
+    {% endif %}
+
+</main>
+{% endblock %}

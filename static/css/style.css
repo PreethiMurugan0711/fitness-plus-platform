@@ -1,0 +1,137 @@
+/* FITNESS+ Custom Styles & Stitch Theme Enhancements */
+
+:root {
+  --primary: #006948;
+  --primary-container: #00855d;
+  --on-primary: #ffffff;
+  --secondary: #006780;
+  --background: #f8f9fa;
+  --surface: #ffffff;
+  --surface-container-low: #f3f4f5;
+  --on-surface: #191c1d;
+  --on-surface-variant: #3d4a42;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Material Symbols font settings */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+  display: inline-block;
+  line-height: 1;
+}
+
+.material-symbols-outlined.fill-1 {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Smooth Tab & Button Transitions */
+button, a, input, select {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Card Hover Elevation */
+.stitch-card {
+  background: #ffffff;
+  border-radius: 1rem;
+  box-shadow: 0px 4px 20px rgba(31, 41, 55, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stitch-card:hover {
+  box-shadow: 0px 10px 30px rgba(31, 41, 55, 0.12);
+}
+
+/* Confetti Pieces */
+.confetti-piece {
+  position: absolute;
+  width: 10px;
+  height: 24px;
+  border-radius: 3px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes confetti-fall {
+  0% {
+    top: -10%;
+    opacity: 1;
+    transform: translateX(0) rotate(0deg);
+  }
+  100% {
+    top: 110%;
+    opacity: 0;
+    transform: translateX(30px) rotate(360deg);
+  }
+}
+
+/* Timer Pulsing Animation */
+@keyframes timer-pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.03);
+  }
+}
+
+.timer-pulse {
+  animation: timer-pulse 1s infinite ease-in-out;
+}
+
+/* Modal Backdrop & Animations */
+.modal-backdrop {
+  backdrop-filter: blur(4px);
+  background-color: rgba(25, 28, 29, 0.6);
+  transition: opacity 0.25s ease-in-out;
+}
+
+/* Toast notification */
+#toast-notification {
+  transform: translateY(100px);
+  opacity: 0;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+#toast-notification.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Heatmap Square */
+.heatmap-cell {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  transition: transform 0.15s ease, background-color 0.2s ease;
+}
+
+.heatmap-cell:hover {
+  transform: scale(1.3);
+  z-index: 10;
+  box-shadow: 0 0 4px rgba(0, 105, 72, 0.4);
+}

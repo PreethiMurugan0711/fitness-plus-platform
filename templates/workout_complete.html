@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}FITNESS+ | Workout Complete! 🎉{% endblock %}
+
+{% block body_content %}
+<div class="bg-background text-on-background min-h-screen flex flex-col items-center justify-center relative overflow-hidden font-body-md py-12 px-4">
+    <!-- Confetti Container -->
+    <div class="absolute inset-0 pointer-events-none z-0" id="confetti-container"></div>
+
+    <main class="w-full max-w-3xl px-container-margin py-section-gap flex flex-col items-center text-center z-10 relative">
+        <div class="mb-6 animate-bounce">
+            <span class="text-8xl">🎉</span>
+        </div>
+        
+        <h1 class="font-display-lg text-4xl md:text-display-lg text-primary mb-2 font-extrabold tracking-tight">WORKOUT COMPLETE!</h1>
+        <p class="font-headline-md text-headline-md text-on-surface-variant mb-8">Amazing work, {{ user.name }}!</p>
+
+        <!-- Metric Summary Cards -->
+        <div class="w-full bg-surface-container-lowest rounded-2xl shadow-[0px_4px_20px_rgba(31,41,55,0.08)] p-6 md:p-card-padding mb-8 border border-surface-container-low">
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+                <!-- Exercises -->
+                <div class="flex flex-col items-center p-4 bg-surface-container-low rounded-xl">
+                    <span class="material-symbols-outlined text-primary mb-2 text-2xl">fitness_center</span>
+                    <span class="font-display-lg text-2xl md:text-headline-lg text-on-surface font-extrabold">{{ exercises_count }}</span>
+                    <span class="font-label-md text-label-md text-on-surface-variant text-xs">Exercises</span>
+                </div>
+
+                <!-- Sets -->
+                <div class="flex flex-col items-center p-4 bg-surface-container-low rounded-xl">
+                    <span class="material-symbols-outlined text-primary mb-2 text-2xl">repeat</span>
+                    <span class="font-display-lg text-2xl md:text-headline-lg text-on-surface font-extrabold">{{ sets_count }}</span>
+                    <span class="font-label-md text-label-md text-on-surface-variant text-xs">Sets</span>
+                </div>
+
+                <!-- Reps -->
+                <div class="flex flex-col items-center p-4 bg-surface-container-low rounded-xl">
+                    <span class="material-symbols-outlined text-primary mb-2 text-2xl">sync</span>
+                    <span class="font-display-lg text-2xl md:text-headline-lg text-on-surface font-extrabold">{{ reps_count }}</span>
+                    <span class="font-label-md text-label-md text-on-surface-variant text-xs">Reps</span>
+                </div>
+
+                <!-- Volume -->
+                <div class="flex flex-col items-center p-4 bg-surface-container-low rounded-xl">
+                    <span class="material-symbols-outlined text-primary mb-2 text-2xl">monitor_weight</span>
+                    <span class="font-display-lg text-2xl md:text-headline-lg text-on-surface font-extrabold">{{ "{:,}".format(volume_count|int) }}<span class="text-sm font-normal ml-0.5">kg</span></span>
+                    <span class="font-label-md text-label-md text-on-surface-variant text-xs">Volume Lifted</span>
+                </div>
+
+                <!-- Duration -->
+                <div class="flex flex-col items-center p-4 bg-surface-container-low rounded-xl">
+                    <span class="material-symbols-outlined text-primary mb-2 text-2xl">timer</span>
+                    <span class="font-display-lg text-2xl md:text-headline-lg text-on-surface font-extrabold">{{ duration_mins }}<span class="text-sm font-normal ml-0.5">min</span></span>
+                    <span class="font-label-md text-label-md text-on-surface-variant text-xs">Duration</span>
+                </div>
+
+                <!-- Current Streak -->
+                <div class="flex flex-col items-center p-4 bg-primary-container text-on-primary-container rounded-xl shadow-sm">
+                    <span class="text-2xl mb-2">🔥</span>
+                    <span class="font-display-lg text-2xl md:text-headline-lg text-on-primary-container font-extrabold">{{ current_streak }}<span class="text-sm font-normal ml-0.5"> Days</span></span>
+                    <span class="font-label-md text-label-md text-on-primary-container text-xs">Current Streak</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex flex-col md:flex-row gap-4 w-full md:w-auto">
+            <a href="{{ url_for('progress') }}" class="bg-primary hover:bg-primary-container text-on-primary font-label-md text-label-md py-4 px-8 rounded-2xl shadow-[0px_4px_20px_rgba(31,41,55,0.08)] hover:shadow-lg hover:scale-[1.02] transition-all h-[64px] flex items-center justify-center font-bold">
+                View My Progress
+            </a>
+            <a href="{{ url_for('dashboard') }}" class="border-2 border-primary text-primary hover:bg-surface-container-low font-label-md text-label-md py-4 px-8 rounded-2xl transition-all h-[64px] flex items-center justify-center font-bold">
+                Back To Dashboard
+            </a>
+        </div>
+    </main>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const container = document.getElementById('confetti-container');
+        if (!container) return;
+        const colors = ['#00855d', '#85f8c4', '#006780', '#76dcff', '#ffdad6', '#68dba9'];
+        
+        for (let i = 0; i < 60; i++) {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti-piece');
+            confetti.style.left = `${Math.random() * 100}%`;
+            confetti.style.animation = `confetti-fall ${Math.random() * 3 + 2.5}s linear infinite`;
+            confetti.style.animationDelay = `${Math.random() * 2}s`;
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            container.appendChild(confetti);
+        }
+    });
+</script>
+{% endblock %}

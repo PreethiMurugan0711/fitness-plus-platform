@@ -1,0 +1,397 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Diet Plan - FITNESS+</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed-variant": "#005137",
+                        "background": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "tertiary-container": "#6b7586",
+                        "on-tertiary-container": "#fdfcff",
+                        "on-tertiary-fixed": "#121c2a",
+                        "tertiary-fixed-dim": "#bdc7d9",
+                        "secondary-fixed": "#b7eaff",
+                        "secondary": "#006780",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#6cd3f7",
+                        "primary-fixed-dim": "#68dba9",
+                        "surface-container-low": "#f3f4f5",
+                        "on-error": "#ffffff",
+                        "primary-container": "#00855d",
+                        "on-secondary-container": "#006077",
+                        "surface-container-lowest": "#ffffff",
+                        "tertiary-fixed": "#d9e3f6",
+                        "on-surface-variant": "#3d4a42",
+                        "surface-bright": "#f8f9fa",
+                        "on-error-container": "#93000a",
+                        "secondary-container": "#76dcff",
+                        "on-primary-container": "#f5fff7",
+                        "on-surface": "#191c1d",
+                        "on-primary-fixed": "#002114",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#85f8c4",
+                        "on-secondary-fixed-variant": "#004e61",
+                        "surface": "#f8f9fa",
+                        "inverse-on-surface": "#f0f1f2",
+                        "surface-container-high": "#e7e8e9",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#001f28",
+                        "inverse-primary": "#68dba9",
+                        "surface-container": "#edeeef",
+                        "surface-variant": "#e1e3e4",
+                        "inverse-surface": "#2e3132",
+                        "surface-tint": "#006c4a",
+                        "surface-dim": "#d9dadb",
+                        "on-tertiary-fixed-variant": "#3d4756",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#bccac0",
+                        "tertiary": "#525d6c",
+                        "outline": "#6d7a72",
+                        "primary": "#006948"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "16px",
+                        "section-gap": "48px",
+                        "card-padding": "20px",
+                        "base": "8px",
+                        "container-margin": "24px"
+                    },
+                    "fontFamily": {
+                        "label-md": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "timer-display": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "timer-display": ["64px", { "lineHeight": "64px", "fontWeight": "800" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col font-body-md">
+<!-- TopNavBar (Web) -->
+<header class="hidden md:flex justify-between items-center w-full px-container-margin py-4 max-w-7xl mx-auto shadow-sm dark:bg-surface-container-low bg-surface dark:bg-on-background shadow-[0px_4px_20px_rgba(31,41,55,0.08)] sticky top-0 z-40">
+<div class="text-headline-md font-headline-md font-extrabold text-primary dark:text-primary-fixed-dim tracking-tight">FITNESS+</div>
+<nav class="flex gap-6 items-center">
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors text-label-md font-label-md" href="#">Dashboard</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors text-label-md font-label-md" href="#">Workout</a>
+<a class="text-primary dark:text-primary-fixed-dim font-bold border-b-2 border-primary hover:text-primary dark:hover:text-primary-fixed transition-colors text-label-md font-label-md" href="#">Diet</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors text-label-md font-label-md" href="#">Progress</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-colors text-label-md font-label-md" href="#">Packages</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="text-primary dark:text-primary-fixed-dim hover:text-primary dark:hover:text-primary-fixed transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<img alt="User profile avatar" class="w-10 h-10 rounded-full object-cover shadow-[0px_4px_20px_rgba(31,41,55,0.08)]" data-alt="A small, circular, modern, high-quality user avatar photograph for a fitness app. The lighting is soft and flattering, showcasing a healthy, vibrant individual against a clean, minimal white background. The image style is bright, professional, and corporate modern, perfectly fitting a premium fitness experience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUs8P6R8LWL3tkUUUgTmeZt_d99mGLsEo2Ltd5-pJoofH1fbZjljFhn6z74NAlWxEKRPsc4z-EqN81wwGAtzjVnZKvbC6a6STrppby1b3GDvsPYPpIvi60LrEEiTpjIBJpwbDXl0sx91PHXcBn9W1mHW-rQ8br_oUpPYYejrBsfnERXNhuuni9y3ScyiHnghWKHTDRoREH223VnHI26KOjN3jaxVLfzAFJYB-0ieiOLyE_8mive4a34g">
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden max-w-7xl mx-auto w-full">
+<!-- SideNavBar (Tablet/Desktop) -->
+<aside class="hidden md:flex flex-col h-full py-6 bg-surface dark:bg-surface-container-lowest shadow-lg w-72 sticky top-[72px] shrink-0 h-[calc(100vh-72px)] overflow-y-auto">
+<div class="px-6 mb-8">
+<h2 class="text-headline-md font-headline-md font-extrabold text-primary dark:text-primary-fixed-dim">Fitness+</h2>
+<p class="text-label-md font-label-md text-on-surface-variant mt-1">Build Your Stronger Self</p>
+</div>
+<nav class="flex-1 flex flex-col gap-2">
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-outline-variant p-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all text-label-md font-label-md rounded-xl" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-outline-variant p-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all text-label-md font-label-md rounded-xl" href="#">
+<span class="material-symbols-outlined">fitness_center</span>
+                    Workout
+                </a>
+<a class="flex items-center gap-4 bg-primary-container dark:bg-primary-fixed-dim text-on-primary-container dark:text-on-primary-fixed rounded-xl p-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all scale-[1.02] text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+                    Diet
+                </a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-outline-variant p-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all text-label-md font-label-md rounded-xl" href="#">
+<span class="material-symbols-outlined">insights</span>
+                    Progress
+                </a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-outline-variant p-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all text-label-md font-label-md rounded-xl" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+                    Packages
+                </a>
+</nav>
+<div class="px-4 mt-auto mb-6">
+<button class="w-full bg-primary text-on-primary font-label-md text-label-md h-16 rounded-xl shadow-[0px_4px_20px_rgba(31,41,55,0.08)] hover:shadow-[0px_10px_30px_rgba(31,41,55,0.12)] transition-shadow">
+                    Start Workout
+                </button>
+</div>
+<div class="flex flex-col gap-2 border-t border-surface-container-high pt-4 mt-4">
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-outline-variant p-3 mx-2 hover:bg-surface-container-high transition-all text-label-md font-label-md rounded-xl" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-outline-variant p-3 mx-2 hover:bg-surface-container-high transition-all text-label-md font-label-md rounded-xl" href="#">
+<span class="material-symbols-outlined">logout</span>
+                    Logout
+                </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 w-full px-4 md:px-container-margin py-8 md:py-section-gap overflow-y-auto mb-20 md:mb-0">
+<header class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<div class="inline-flex items-center gap-2 px-4 py-2 bg-secondary-fixed text-on-secondary-fixed rounded-full mb-4 shadow-[0px_4px_20px_rgba(31,41,55,0.08)]">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="text-label-md font-label-md tracking-wider">BUILD MUSCLE</span>
+</div>
+<h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-on-background">Your Personalized Diet Plan</h1>
+</div>
+<div class="flex gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0px_4px_20px_rgba(31,41,55,0.08)] min-w-[120px]">
+<p class="text-label-md font-label-md text-tertiary">Calories</p>
+<p class="text-headline-md font-headline-md text-primary mt-1">2,850</p>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-[0px_4px_20px_rgba(31,41,55,0.08)] min-w-[120px]">
+<p class="text-label-md font-label-md text-tertiary">Protein</p>
+<p class="text-headline-md font-headline-md text-secondary mt-1">180g</p>
+</div>
+</div>
+</header>
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+<!-- Breakfast Card -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_4px_20px_rgba(31,41,55,0.08)] hover:shadow-[0px_10px_30px_rgba(31,41,55,0.12)] transition-shadow group flex flex-col">
+<div class="relative h-48 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A top-down view of a healthy, protein-packed breakfast bowl. The bowl contains perfectly prepared oatmeal topped with sliced bananas, a drizzle of peanut butter, and a sprinkle of chia seeds. Next to it, a plate with two softly scrambled eggs. The scene is brightly lit with natural, cool light characteristic of a premium, modern kitchen environment, reinforcing a clean, healthy, and high-energy lifestyle aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBF4PAT86-s5_QBiDwxwqVn6Me_I0JmKgEtPoHDEX_5iYkVZUW3bYShbc7atR1MCjbif7zb0MnN1ixgZ3jTZ9EmKfbQg9GqVBsMLPUjcxy9mUsJJMRSRhloUs8WSG4Pbx3tvZOA7WVyFcqGr_9C7AJCoyxsp_Y-R9JqqpTe1Uj3VR52WYAFFn5xpMRurJhHJWQFB93ZT-5Od5qPlX75ZNUUPy12TVM04Blv9Ea-LB7xPTqUufxxy1J1_w">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4 text-white">
+<h3 class="text-headline-md font-headline-md">Breakfast</h3>
+<p class="text-label-md font-label-md opacity-90">650 kcal • 45g P</p>
+</div>
+</div>
+<div class="p-card-padding flex-1">
+<ul class="space-y-3">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5 text-[20px]">check_circle</span>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Protein Oats</p>
+<p class="text-label-md font-label-md text-on-surface-variant">1 cup oats, 1 scoop whey</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5 text-[20px]">check_circle</span>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Whole Eggs</p>
+<p class="text-label-md font-label-md text-on-surface-variant">3 large eggs, scrambled</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5 text-[20px]">check_circle</span>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Banana</p>
+<p class="text-label-md font-label-md text-on-surface-variant">1 medium, sliced</p>
+</div>
+</li>
+</ul>
+</div>
+</article>
+<!-- Lunch Card -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_4px_20px_rgba(31,41,55,0.08)] hover:shadow-[0px_10px_30px_rgba(31,41,55,0.12)] transition-shadow group flex flex-col">
+<div class="relative h-48 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A beautifully plated, nutrient-dense lunch bowl designed for muscle building. The centerpiece is perfectly grilled, juicy chicken breast sliced over a bed of fluffy quinoa. Roasted sweet potato cubes and crisp, bright green steamed broccoli sit alongside. The lighting is crisp and bright, creating a clean, modern aesthetic with fresh, vibrant colors that communicate health, energy, and a premium lifestyle." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDSiNm5ApIzxCyjcvfd5I90En0-GDRik57hMbJ8mXArh5VyplxN3KadcyGCi5EYy2PlZ1bRa46P81QVkxbplpNcqnnSgdzXIstvX276JcrinkJeHoQbLDScX9o9i_xoMvEaPmLJyIF1xQWfMMUjgan_ArKwsHudJfXlIwVFqlJtS-FVUCJtmo567QeBKo-lkNpv-P5_0QsWLw572HWdSuG3O_6jpYhMHi-IVoni3xUyK6YvaRPZ33fDuA">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4 text-white">
+<h3 class="text-headline-md font-headline-md">Lunch</h3>
+<p class="text-label-md font-label-md opacity-90">800 kcal • 55g P</p>
+</div>
+</div>
+<div class="p-card-padding flex-1">
+<ul class="space-y-3">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5 text-[20px]">check_circle</span>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Grilled Chicken</p>
+<p class="text-label-md font-label-md text-on-surface-variant">200g breast, seasoned</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5 text-[20px]">check_circle</span>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Quinoa</p>
+<p class="text-label-md font-label-md text-on-surface-variant">1.5 cups, cooked</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5 text-[20px]">check_circle</span>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Broccoli</p>
+<p class="text-label-md font-label-md text-on-surface-variant">1 cup, steamed</p>
+</div>
+</li>
+</ul>
+</div>
+</article>
+<!-- Snack Card -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_4px_20px_rgba(31,41,55,0.08)] hover:shadow-[0px_10px_30px_rgba(31,41,55,0.12)] transition-shadow group flex flex-col">
+<div class="relative h-48 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="A macro shot of a high-protein mid-day snack. A clear glass bowl containing thick, creamy Greek yogurt topped with a handful of raw almonds, walnut pieces, and fresh, bright blueberries. The scene is set on a light marble countertop with soft, diffused daylight pouring in, emphasizing clean lines, health, and a modern, minimalist aesthetic suitable for a premium fitness app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnP8WVOSdbFx-jUeCqcV5PypuFSLjksOKHlm_mQychAw3v456o_XoY2UiZkT8Q4hhuPXswJL7yYtRHpjqsgCyvs3CC6nEzEAm9Gyb2nz-72tVbJ-HcT7EUVjlG1f7whWGgWZpIcnk4eJpydhWBRRPo-68uCO3z9I-17mXrUCWGDLCZu5CFRAN5Nw29167qJi-AUgpX164cZXYrI3Wmg2wTwEu4Y1ALemvHLnv90WbSPRYX20C6DMHoMQ">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4 text-white">
+<h3 class="text-headline-md font-headline-md">Snack</h3>
+<p class="text-label-md font-label-md opacity-90">400 kcal • 25g P</p>
+</div>
+</div>
+<div class="p-card-padding flex-1">
+<ul class="space-y-3">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5 text-[20px]">check_circle</span>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Greek Yogurt</p>
+<p class="text-label-md font-label-md text-on-surface-variant">200g, plain low-fat</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5 text-[20px]">check_circle</span>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Mixed Nuts</p>
+<p class="text-label-md font-label-md text-on-surface-variant">30g almonds &amp; walnuts</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5 text-[20px]">check_circle</span>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Berries</p>
+<p class="text-label-md font-label-md text-on-surface-variant">Handful of blueberries</p>
+</div>
+</li>
+</ul>
+</div>
+</article>
+<!-- Dinner Card -->
+<article class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-[0px_4px_20px_rgba(31,41,55,0.08)] hover:shadow-[0px_10px_30px_rgba(31,41,55,0.12)] transition-shadow group flex flex-col">
+<div class="relative h-48 w-full overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="An elegant, healthy dinner setting for recovery and muscle building. A perfectly seared salmon fillet resting on a bed of bright, vibrant asparagus spears and seasoned sweet potato wedges. The presentation is clean and restaurant-quality, captured under soft, sophisticated lighting that highlights the textures and freshness of the food, aligning with a premium, modern, and disciplined lifestyle." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDVj-b-HvOM4SlZMnEBGdb7dya4mDXaVLuK53ickXy_io1jhTcXW-RPNPODqNJIl4BmCOLzPB_FdsplWYsWA3mBe1fIVOYUNxEr4Jbx6pH8GyBrgbjmEYeCLbhl_uQXRGvv9MnuoWn72lwPSA5rMyNPyCQEGnKa-ZZ8wpgoon12z-juPsIW7asYwKa5W585TqJpTFyi32ePwAFX4tcifQxCk758iyWrAtP-rXGS9LulT3NswqaaQwn09Q">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+<div class="absolute bottom-4 left-4 text-white">
+<h3 class="text-headline-md font-headline-md">Dinner</h3>
+<p class="text-label-md font-label-md opacity-90">1000 kcal • 55g P</p>
+</div>
+</div>
+<div class="p-card-padding flex-1">
+<ul class="space-y-3">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5 text-[20px]">check_circle</span>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Salmon</p>
+<p class="text-label-md font-label-md text-on-surface-variant">250g fillet, baked</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5 text-[20px]">check_circle</span>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Sweet Potato</p>
+<p class="text-label-md font-label-md text-on-surface-variant">300g, roasted</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary mt-0.5 text-[20px]">check_circle</span>
+<div>
+<p class="text-body-md font-body-md font-semibold text-on-surface">Asparagus</p>
+<p class="text-label-md font-label-md text-on-surface-variant">1 bunch, lightly grilled</p>
+</div>
+</li>
+</ul>
+</div>
+</article>
+</div>
+<!-- Hydration Progress (Extra Value) -->
+<section class="mt-12 bg-surface-container-lowest p-6 rounded-xl shadow-[0px_4px_20px_rgba(31,41,55,0.08)]">
+<div class="flex justify-between items-end mb-4">
+<div>
+<h3 class="text-headline-md font-headline-md text-on-background">Hydration Goal</h3>
+<p class="text-label-md font-label-md text-on-surface-variant mt-1">Stay properly hydrated for optimal recovery.</p>
+</div>
+<div class="text-right">
+<span class="text-headline-md font-headline-md text-secondary">2.5</span>
+<span class="text-body-md font-body-md text-tertiary">/ 4L</span>
+</div>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-3">
+<div class="bg-secondary h-3 rounded-full" style="width: 62.5%"></div>
+</div>
+</section>
+</main>
+</div>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-surface dark:bg-surface-container-lowest shadow-[0px_-4px_20px_rgba(31,41,55,0.08)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-colors p-2 rounded-xl text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined mb-1">home</span>
+            Home
+        </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-colors p-2 rounded-xl text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined mb-1">fitness_center</span>
+            Workouts
+        </a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-full px-4 py-1 scale-110 transition-transform duration-300 text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">restaurant</span>
+            Diet
+        </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-colors p-2 rounded-xl text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined mb-1">insights</span>
+            Progress
+        </a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-colors p-2 rounded-xl text-label-md font-label-md" href="#">
+<span class="material-symbols-outlined mb-1">person</span>
+            Profile
+        </a>
+</nav>
+<!-- Footer -->
+<footer class="flex flex-col md:flex-row justify-between items-center w-full px-container-margin py-section-gap max-w-7xl mx-auto border-t border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-on-background mb-[80px] md:mb-0">
+<div class="text-headline-md font-headline-md font-extrabold text-primary dark:text-primary-fixed-dim mb-6 md:mb-0">
+            FITNESS+
+        </div>
+<div class="flex flex-col items-center md:items-end gap-4">
+<p class="text-body-md font-body-md text-on-surface-variant italic text-center md:text-right max-w-2xl">
+                "General fitness guidance only. Please consult with a healthcare professional before significantly altering your diet or exercise regimen."
+            </p>
+<div class="flex gap-6 flex-wrap justify-center">
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-opacity hover:opacity-80 text-label-md font-label-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-opacity hover:opacity-80 text-label-md font-label-md" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-opacity hover:opacity-80 text-label-md font-label-md" href="#">Contact Us</a>
+<a class="text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-opacity hover:opacity-80 text-label-md font-label-md" href="#">FAQ</a>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant dark:text-outline-variant mt-2 text-center md:text-right">
+                © 2024 FITNESS+. Build Your Stronger Self.
+            </p>
+</div>
+</footer>
+</body></html>

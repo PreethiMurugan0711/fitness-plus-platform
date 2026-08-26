@@ -1,0 +1,169 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Workout Session - Fitness+</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                            "on-primary-fixed-variant": "#005137",
+                            "background": "#f8f9fa",
+                            "on-background": "#191c1d",
+                            "tertiary-container": "#6b7586",
+                            "on-tertiary-container": "#fdfcff",
+                            "on-tertiary-fixed": "#121c2a",
+                            "tertiary-fixed-dim": "#bdc7d9",
+                            "secondary-fixed": "#b7eaff",
+                            "secondary": "#006780",
+                            "error": "#ba1a1a",
+                            "secondary-fixed-dim": "#6cd3f7",
+                            "primary-fixed-dim": "#68dba9",
+                            "surface-container-low": "#f3f4f5",
+                            "on-error": "#ffffff",
+                            "primary-container": "#00855d",
+                            "on-secondary-container": "#006077",
+                            "surface-container-lowest": "#ffffff",
+                            "tertiary-fixed": "#d9e3f6",
+                            "on-surface-variant": "#3d4a42",
+                            "surface-bright": "#f8f9fa",
+                            "on-error-container": "#93000a",
+                            "secondary-container": "#76dcff",
+                            "on-primary-container": "#f5fff7",
+                            "on-surface": "#191c1d",
+                            "on-primary-fixed": "#002114",
+                            "error-container": "#ffdad6",
+                            "surface-container-highest": "#e1e3e4",
+                            "on-tertiary": "#ffffff",
+                            "primary-fixed": "#85f8c4",
+                            "on-secondary-fixed-variant": "#004e61",
+                            "surface": "#f8f9fa",
+                            "inverse-on-surface": "#f0f1f2",
+                            "surface-container-high": "#e7e8e9",
+                            "on-primary": "#ffffff",
+                            "on-secondary-fixed": "#001f28",
+                            "inverse-primary": "#68dba9",
+                            "surface-container": "#edeeef",
+                            "surface-variant": "#e1e3e4",
+                            "inverse-surface": "#2e3132",
+                            "surface-tint": "#006c4a",
+                            "surface-dim": "#d9dadb",
+                            "on-tertiary-fixed-variant": "#3d4756",
+                            "on-secondary": "#ffffff",
+                            "outline-variant": "#bccac0",
+                            "tertiary": "#525d6c",
+                            "outline": "#6d7a72",
+                            "primary": "#006948"
+                    },
+                    "borderRadius": {
+                            "DEFAULT": "0.25rem",
+                            "lg": "0.5rem",
+                            "xl": "0.75rem",
+                            "full": "9999px"
+                    },
+                    "spacing": {
+                            "gutter": "16px",
+                            "section-gap": "48px",
+                            "card-padding": "20px",
+                            "base": "8px",
+                            "container-margin": "24px"
+                    },
+                    "fontFamily": {
+                            "label-md": ["Inter"],
+                            "headline-md": ["Inter"],
+                            "headline-lg": ["Inter"],
+                            "body-md": ["Inter"],
+                            "timer-display": ["Inter"],
+                            "display-lg": ["Inter"],
+                            "headline-lg-mobile": ["Inter"],
+                            "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                            "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                            "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                            "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                            "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                            "timer-display": ["64px", {"lineHeight": "64px", "fontWeight": "800"}],
+                            "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "800"}],
+                            "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                            "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .progress-track { background-color: #e5e7eb; }
+        .progress-fill { background-color: #059669; transition: width 0.3s ease; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md h-screen w-full overflow-hidden flex flex-col">
+<!-- Progress Bar (Pinned Top) -->
+<div class="w-full h-3 progress-track z-50">
+<div class="h-full progress-fill rounded-r-full" style="width: 45%;"></div>
+</div>
+<!-- Header / Nav (Transactional: Close implies temporary departure, but keeping minimal top bar for context) -->
+<header class="flex justify-between items-center px-gutter py-4 bg-surface w-full z-40">
+<button aria-label="End Workout" class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-2 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">close</span>
+</button>
+<div class="text-center">
+<h1 class="text-label-md font-label-md text-on-surface uppercase tracking-wider">Upper Body Power</h1>
+<p class="text-xs text-on-surface-variant">Set 3 of 5</p>
+</div>
+<button aria-label="Workout Settings" class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-2 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">tune</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col items-center justify-between pb-container-margin overflow-y-auto w-full max-w-md mx-auto">
+<!-- Exercise Visual (16:9 Image Area) -->
+<div class="w-full px-gutter mt-4">
+<div class="relative w-full aspect-video rounded-xl overflow-hidden bg-surface-container-low shadow-[0px_4px_20px_rgba(31,41,55,0.08)]">
+<img class="w-full h-full object-cover" data-alt="A high-quality, professional fitness video still showing a muscular athlete performing a precise dumbbell chest press on a flat bench. The gym setting is modern, minimalist, and well-lit with high-key white lighting. The athlete wears sleek, dark grey athletic wear with subtle vibrant green accents. The focus is entirely on the motion and correct form, emphasizing a clean, kinetic energy aesthetic appropriate for a premium fitness app." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyeutV1DqTB1jUbMNp7TZE2YsantF_zXNFSw_ROVSIuINXHWLi4gQi7MxcyCCNizbpmdF20t8JZ4-p2Hg0Kn9I24m6-HH4jqCvRnkGZKuzRxk7RdVcIVF5rHES9CCsTsADrA9B1D5TUqiV0B-SpnIz0XaqD01Kr5NRlxtL4NqTguRF6gU0iem4RDl3PpvKtCVhAhI0abQk4h-Vadb4WMECqfNHOBD90SJrOnInbx_pnd7Cvw_YS6ZXEg">
+<div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/60 to-transparent">
+<h2 class="text-on-primary text-headline-md font-headline-md shadow-sm">Dumbbell Chest Press</h2>
+<p class="text-on-primary/90 text-label-md font-label-md">10-12 Reps • 40 lbs</p>
+</div>
+</div>
+</div>
+<!-- Timer / Action Area (Rest Phase) -->
+<div class="flex-1 flex flex-col items-center justify-center w-full px-gutter py-section-gap space-y-6">
+<div class="text-center space-y-2">
+<p class="text-secondary text-label-md font-label-md uppercase tracking-wider">Resting</p>
+<!-- Timer uses tabular-num style as requested, here secondary color for rest -->
+<div class="text-secondary text-timer-display font-timer-display tabular-nums tracking-tighter">
+                    01:15
+                </div>
+<p class="text-on-surface-variant text-body-md font-body-md">Next: Incline Dumbbell Row</p>
+</div>
+<!-- Quick Adjustments -->
+<div class="flex gap-4 items-center">
+<button class="w-12 h-12 rounded-full bg-surface-container-high hover:bg-surface-container-highest flex items-center justify-center text-on-surface transition-colors shadow-sm">
+<span class="material-symbols-outlined">mobile_share_stack</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-surface-container-high hover:bg-surface-container-highest flex items-center justify-center text-on-surface transition-colors shadow-sm">
+<span class="material-symbols-outlined">mobile_rotate_lock</span>
+</button>
+</div>
+</div>
+<!-- Primary Action Button -->
+<div class="w-full px-gutter mt-auto">
+<button class="w-full h-[64px] bg-[#059669] hover:bg-[#047857] text-on-primary text-headline-lg-mobile font-headline-lg-mobile rounded-xl shadow-[0px_4px_20px_rgba(31,41,55,0.08)] transition-all transform active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                Complete Set
+            </button>
+</div>
+</main>
+<!-- Navigation suppressed as this is a transactional/focused screen (Workout Session) -->
+</body></html>

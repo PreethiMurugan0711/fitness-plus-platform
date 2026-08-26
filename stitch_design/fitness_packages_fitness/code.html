@@ -1,0 +1,403 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>FITNESS+ | Choose Your Fitness Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#005137",
+                    "background": "#f8f9fa",
+                    "on-background": "#191c1d",
+                    "tertiary-container": "#6b7586",
+                    "on-tertiary-container": "#fdfcff",
+                    "on-tertiary-fixed": "#121c2a",
+                    "tertiary-fixed-dim": "#bdc7d9",
+                    "secondary-fixed": "#b7eaff",
+                    "secondary": "#006780",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#6cd3f7",
+                    "primary-fixed-dim": "#68dba9",
+                    "surface-container-low": "#f3f4f5",
+                    "on-error": "#ffffff",
+                    "primary-container": "#00855d",
+                    "on-secondary-container": "#006077",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#d9e3f6",
+                    "on-surface-variant": "#3d4a42",
+                    "surface-bright": "#f8f9fa",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#76dcff",
+                    "on-primary-container": "#f5fff7",
+                    "on-surface": "#191c1d",
+                    "on-primary-fixed": "#002114",
+                    "error-container": "#ffdad6",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed": "#85f8c4",
+                    "on-secondary-fixed-variant": "#004e61",
+                    "surface": "#f8f9fa",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface-container-high": "#e7e8e9",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed": "#001f28",
+                    "inverse-primary": "#68dba9",
+                    "surface-container": "#edeeef",
+                    "surface-variant": "#e1e3e4",
+                    "inverse-surface": "#2e3132",
+                    "surface-tint": "#006c4a",
+                    "surface-dim": "#d9dadb",
+                    "on-tertiary-fixed-variant": "#3d4756",
+                    "on-secondary": "#ffffff",
+                    "outline-variant": "#bccac0",
+                    "tertiary": "#525d6c",
+                    "outline": "#6d7a72",
+                    "primary": "#006948"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "section-gap": "48px",
+                    "card-padding": "20px",
+                    "base": "8px",
+                    "container-margin": "24px"
+            },
+            "fontFamily": {
+                    "label-md": [
+                            "Inter"
+                    ],
+                    "headline-md": [
+                            "Inter"
+                    ],
+                    "headline-lg": [
+                            "Inter"
+                    ],
+                    "body-md": [
+                            "Inter"
+                    ],
+                    "timer-display": [
+                            "Inter"
+                    ],
+                    "display-lg": [
+                            "Inter"
+                    ],
+                    "headline-lg-mobile": [
+                            "Inter"
+                    ],
+                    "body-lg": [
+                            "Inter"
+                    ]
+            },
+            "fontSize": {
+                    "label-md": [
+                            "14px",
+                            {
+                                    "lineHeight": "20px",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-md": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "40px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "24px",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "timer-display": [
+                            "64px",
+                            {
+                                    "lineHeight": "64px",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "display-lg": [
+                            "48px",
+                            {
+                                    "lineHeight": "56px",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "800"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "32px",
+                                    "letterSpacing": "-0.01em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "28px",
+                                    "fontWeight": "400"
+                            }
+                    ]
+            }
+    },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md text-body-md overflow-x-hidden min-h-screen flex flex-col md:flex-row">
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex flex-col h-full py-6 bg-surface dark:bg-surface-container-lowest text-primary dark:text-primary-fixed-dim docked left-0 h-full w-72 shadow-lg fixed top-0 z-40">
+<div class="px-6 mb-8 flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A professional close up portrait of an athletic fitness model in a bright, modern studio. Soft natural light highlights their focused expression. Corporate modern style, vibrant emerald accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXFCkWRX8JPxQTPiunrl3OW2cLN46PR6LB-yfWbejSXWRj2mXjjMx6vMpOGEjw9TriZ-le1jnH01pG91_VL_h05p8-lp9xGXK-vEsUoir90oRV4Zc6LWg-VGlkKh7a2Ve8b2DQzYqDqSdwKMVg1MwWdacB-QH-sVNuWvZd0v-l3F43tVug3uH3q4LmYlAMubw9Ed8bJVBg7EGdBkdCE3m_eyhObvOJ0tscRo1p6aJdxYIea1rmBkr3Qg">
+</div>
+<div>
+<h1 class="text-headline-md font-headline-md font-extrabold text-primary dark:text-primary-fixed-dim">Fitness+</h1>
+<p class="text-label-md font-label-md text-on-surface-variant">Build Your Stronger Self</p>
+</div>
+</div>
+<ul class="flex-grow space-y-2">
+<li>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-outline-variant p-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-label-md font-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-outline-variant p-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined">fitness_center</span>
+<span class="text-label-md font-label-md">Workout</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-outline-variant p-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined">restaurant</span>
+<span class="text-label-md font-label-md">Diet</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-outline-variant p-3 mx-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all rounded-xl" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="text-label-md font-label-md">Progress</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 bg-primary-container dark:bg-primary-fixed-dim text-on-primary-container dark:text-on-primary-fixed rounded-xl p-3 mx-2 scale-[1.02] transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-label-md font-label-md">Packages</span>
+</a>
+</li>
+</ul>
+<div class="px-6 mb-6">
+<button class="w-full bg-primary text-on-primary font-bold rounded-xl py-3 shadow-md hover:shadow-lg transition-shadow">
+                Start Workout
+            </button>
+</div>
+<ul class="mt-auto space-y-2 border-t border-outline-variant pt-4 mx-6">
+<li>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-outline-variant py-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all rounded-xl px-3" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-label-md font-label-md">Settings</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-4 text-on-surface-variant dark:text-outline-variant py-2 hover:bg-surface-container-high dark:hover:bg-surface-container-highest transition-all rounded-xl px-3" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="text-label-md font-label-md">Logout</span>
+</a>
+</li>
+</ul>
+</nav>
+<!-- TopNavBar (Mobile) -->
+<header class="md:hidden flex justify-between items-center w-full px-container-margin py-4 max-w-7xl mx-auto bg-surface dark:bg-on-background text-primary dark:text-primary-fixed-dim shadow-sm dark:bg-surface-container-low docked full-width top-0 fixed z-40">
+<h1 class="text-headline-md font-headline-md font-extrabold text-primary dark:text-primary-fixed-dim tracking-tight">FITNESS+</h1>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="User profile avatar" class="w-full h-full object-cover" data-alt="A professional close up portrait of an athletic fitness model in a bright, modern studio. Soft natural light highlights their focused expression. Corporate modern style, vibrant emerald accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGaYH1M1cl6V6tVjYIYnPuVfSFdlNc5wBy7v_0_wHZkGzzuuIp0O9ABYzkJ94L0e7HUlyyO6M5wcpHzlI2L9J4vXf6iXW4CvT72e69OpcCaFWtZai7zY25ApPgXMgJNxrH78QcmvoE-BQTH8O9jkKckXRou-MeuzBTjiujR0T7eQIxQcwFtEYayeiZbSODBHkVrv34bEmO9s0pvaIEjzcxx6MKjseObxrItUYY218OgVpviLqTbMfPTA">
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 md:ml-72 pt-20 md:pt-0 pb-24 md:pb-0 min-h-screen flex flex-col">
+<!-- Hero Section -->
+<section class="px-container-margin py-section-gap max-w-7xl mx-auto w-full text-center">
+<h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg font-extrabold text-on-background mb-4">
+                Choose Your Fitness Plan
+            </h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl mx-auto mb-12">
+                Unlock your full potential with a plan tailored to your goals. Whether you're just starting or pushing limits, we have the tools you need.
+            </p>
+<!-- Pricing Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center max-w-6xl mx-auto">
+<!-- FREE TIER -->
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-[0px_4px_20px_rgba(31,41,55,0.08)] border border-outline-variant hover:shadow-[0px_10px_30px_rgba(31,41,55,0.12)] transition-shadow duration-300 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary-fixed/20 rounded-bl-full -z-10 group-hover:scale-110 transition-transform"></div>
+<div class="text-left mb-6">
+<h3 class="text-headline-md font-headline-md text-on-surface font-bold">FREE</h3>
+<div class="flex items-baseline gap-1 mt-2">
+<span class="text-display-lg font-display-lg text-on-background">₹0</span>
+<span class="text-body-md font-body-md text-on-surface-variant">/month</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant mt-2">Essential tools to get moving.</p>
+</div>
+<ul class="space-y-4 text-left mb-8">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+<span class="text-body-md font-body-md text-on-surface">Basic Workout Tracking</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+<span class="text-body-md font-body-md text-on-surface">7-Day History Log</span>
+</li>
+<li class="flex items-start gap-3 opacity-50">
+<span class="material-symbols-outlined text-outline text-xl">close</span>
+<span class="text-body-md font-body-md text-on-surface line-through">Advanced Analytics</span>
+</li>
+<li class="flex items-start gap-3 opacity-50">
+<span class="material-symbols-outlined text-outline text-xl">close</span>
+<span class="text-body-md font-body-md text-on-surface line-through">Custom Diet Plans</span>
+</li>
+</ul>
+<button class="w-full py-3 rounded-lg border-2 border-primary text-primary font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-200">
+                        Start for Free
+                    </button>
+</div>
+<!-- PRO TIER (Most Popular) -->
+<div class="bg-primary text-on-primary rounded-xl p-8 shadow-[0px_10px_30px_rgba(0,105,72,0.2)] md:-translate-y-4 border-2 border-primary-fixed-dim relative overflow-hidden group">
+<!-- Glow effect -->
+<div class="absolute -top-24 -right-24 w-48 h-48 bg-primary-fixed blur-3xl opacity-30 rounded-full"></div>
+<div class="absolute top-0 right-0 bg-primary-fixed-dim text-on-primary-fixed font-label-md text-[12px] font-bold py-1 px-3 rounded-bl-lg">
+                        MOST POPULAR
+                    </div>
+<div class="text-left mb-6">
+<h3 class="text-headline-md font-headline-md text-on-primary font-bold">PRO</h3>
+<div class="flex items-baseline gap-1 mt-2">
+<span class="text-display-lg font-display-lg text-on-primary">₹499</span>
+<span class="text-body-md font-body-md text-primary-fixed-dim">/month</span>
+</div>
+<p class="text-body-md font-body-md text-primary-fixed-dim mt-2">Perfect for consistent gym-goers.</p>
+</div>
+<ul class="space-y-4 text-left mb-8">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-fixed text-xl">check_circle</span>
+<span class="text-body-md font-body-md text-on-primary">Unlimited Workout Tracking</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-fixed text-xl">check_circle</span>
+<span class="text-body-md font-body-md text-on-primary">Full History &amp; Cloud Sync</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary-fixed text-xl">check_circle</span>
+<span class="text-body-md font-body-md text-on-primary">Advanced Analytics Dashboard</span>
+</li>
+<li class="flex items-start gap-3 opacity-50">
+<span class="material-symbols-outlined text-primary-fixed-dim text-xl">close</span>
+<span class="text-body-md font-body-md text-primary-fixed-dim line-through">1-on-1 Coaching</span>
+</li>
+</ul>
+<button class="w-full py-4 rounded-lg bg-surface text-primary font-label-md text-label-md hover:bg-surface-container-low transition-colors duration-200 shadow-md">
+                        Upgrade to Pro
+                    </button>
+</div>
+<!-- PREMIUM TIER -->
+<div class="bg-surface-container-lowest rounded-xl p-8 shadow-[0px_4px_20px_rgba(31,41,55,0.08)] border border-outline-variant hover:shadow-[0px_10px_30px_rgba(31,41,55,0.12)] transition-shadow duration-300 relative overflow-hidden group">
+<div class="absolute bottom-0 right-0 w-32 h-32 bg-secondary-container/20 rounded-tl-full -z-10 group-hover:scale-110 transition-transform"></div>
+<div class="text-left mb-6">
+<h3 class="text-headline-md font-headline-md text-on-surface font-bold">PREMIUM</h3>
+<div class="flex items-baseline gap-1 mt-2">
+<span class="text-display-lg font-display-lg text-on-background">₹999</span>
+<span class="text-body-md font-body-md text-on-surface-variant">/month</span>
+</div>
+<p class="text-body-md font-body-md text-on-surface-variant mt-2">The ultimate transformation toolkit.</p>
+</div>
+<ul class="space-y-4 text-left mb-8">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+<span class="text-body-md font-body-md text-on-surface">Everything in PRO</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+<span class="text-body-md font-body-md text-on-surface">Custom Diet &amp; Macro Plans</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+<span class="text-body-md font-body-md text-on-surface">1-on-1 Expert Coaching Chat</span>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-xl">check_circle</span>
+<span class="text-body-md font-body-md text-on-surface">Priority Support</span>
+</li>
+</ul>
+<button class="w-full py-3 rounded-lg border-2 border-primary text-primary font-label-md text-label-md hover:bg-primary hover:text-on-primary transition-colors duration-200">
+                        Get Premium
+                    </button>
+</div>
+</div>
+</section>
+<!-- Footer Spacer -->
+<div class="flex-grow"></div>
+<!-- Footer -->
+<footer class="flex flex-col md:flex-row justify-between items-center w-full px-container-margin py-section-gap max-w-7xl mx-auto bg-surface-container-lowest dark:bg-on-background border-t border-outline-variant dark:border-outline mt-12">
+<div class="text-headline-md font-headline-md font-extrabold text-primary dark:text-primary-fixed-dim mb-4 md:mb-0">
+                FITNESS+
+            </div>
+<div class="text-body-md font-body-md text-on-surface-variant text-center md:text-left mb-4 md:mb-0">
+                © 2024 FITNESS+. Build Your Stronger Self.
+            </div>
+<ul class="flex flex-wrap justify-center gap-6">
+<li><a class="text-label-md font-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-opacity hover:opacity-80" href="#">Privacy Policy</a></li>
+<li><a class="text-label-md font-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-opacity hover:opacity-80" href="#">Terms of Service</a></li>
+<li><a class="text-label-md font-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-opacity hover:opacity-80" href="#">Contact Us</a></li>
+<li><a class="text-label-md font-label-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed transition-opacity hover:opacity-80" href="#">FAQ</a></li>
+</ul>
+</footer>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-2 bg-surface dark:bg-surface-container-lowest shadow-[0px_-4px_20px_rgba(31,41,55,0.08)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-colors p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-md font-label-md text-[10px]">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-colors p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">fitness_center</span>
+<span class="text-label-md font-label-md text-[10px]">Workouts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-colors p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">restaurant</span>
+<span class="text-label-md font-label-md text-[10px]">Diet</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-colors p-2 rounded-lg" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="text-label-md font-label-md text-[10px]">Progress</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container dark:text-on-primary-container rounded-full px-4 py-1 scale-110 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-label-md font-label-md text-[10px]">Packages</span>
+</a>
+</nav>
+</body></html>

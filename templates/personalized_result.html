@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block title %}FITNESS+ | Personalized Result{% endblock %}
+
+{% block body_content %}
+<div class="bg-background text-on-background min-h-screen py-8 md:py-section-gap px-4 md:px-container-margin flex flex-col justify-between">
+    <div class="max-w-5xl mx-auto w-full">
+        <!-- Header -->
+        <header class="text-center mb-10">
+            <span class="inline-block bg-primary-container text-on-primary-container font-label-md text-label-md px-4 py-1.5 rounded-full mb-3 shadow-sm">
+                PLAN GENERATED FOR {{ user.name|upper }}
+            </span>
+            <h1 class="text-headline-lg md:text-display-lg font-display-lg text-on-background mb-3">Your Personalized Fitness Plan</h1>
+            <p class="text-body-lg font-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                Tailored dynamically based on your physical metrics, target goals, and available training gear.
+            </p>
+        </header>
+
+        <!-- Bento Grid -->
+        <main class="grid grid-cols-1 md:grid-cols-12 gap-6 mb-12">
+            <!-- BMI Metric Card -->
+            <div class="md:col-span-4 bg-surface-container-lowest rounded-2xl p-card-padding shadow-[0px_4px_20px_rgba(31,41,55,0.08)] border border-surface-container-low flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <span class="text-label-md font-label-md text-tertiary uppercase tracking-wider">CALCULATED BMI</span>
+                        <span class="bg-primary text-on-primary text-label-md font-label-md px-3 py-0.5 rounded-full text-xs">
+                            {{ user.bmi_category }}
+                        </span>
+                    </div>
+                    <div class="text-display-lg font-display-lg text-on-background mb-2">{{ user.bmi }}</div>
+                    <p class="text-body-md font-body-md text-on-surface-variant">
+                        {% if user.bmi_category == 'Normal' %}
+                            Your BMI is in the healthy, optimal range. We will focus on progressive resistance and conditioning.
+                        {% elif user.bmi_category == 'Underweight' %}
+                            Your BMI indicates room for lean muscle growth. We will focus on calorie surplus and hypertrophy.
+                        {% else %}
+                            Your plan incorporates high-efficiency metabolic training to support fat loss and muscle retention.
+                        {% endif %}
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-surface-container text-xs text-on-surface-variant">
+                    Formula: weight ({{ user.weight }}kg) / height² ({{ (user.height/100)|round(2) }}m²)
+                </div>
+            </div>
+
+            <!-- Profile Summary Card -->
+            <div class="md:col-span-8 bg-surface-container-lowest rounded-2xl p-card-padding shadow-[0px_4px_20px_rgba(31,41,55,0.08)] border border-surface-container-low flex flex-col justify-between">
+                <div>
+                    <h3 class="text-headline-md font-headline-md text-on-background mb-6 border-b border-surface-container pb-3">Profile Summary</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div>
+                            <div class="text-label-md font-label-md text-on-surface-variant mb-1">Weight</div>
+                            <div class="text-headline-md font-headline-md text-on-background">{{ user.weight }} <span class="text-body-md text-on-surface-variant">kg</span></div>
+                        </div>
+                        <div>
+                            <div class="text-label-md font-label-md text-on-surface-variant mb-1">Goal</div>
+                            <div class="text-headline-md font-headline-md text-on-background text-base font-bold">{{ user.goal }}</div>
+                        </div>
+                        <div>
+                            <div class="text-label-md font-label-md text-on-surface-variant mb-1">Experience</div>
+                            <div class="text-headline-md font-headline-md text-on-background text-base font-bold">{{ user.experience }}</div>
+                        </div>
+                        <div>
+                            <div class="text-label-md font-label-md text-on-surface-variant mb-1">Equipment</div>
+                            <div class="text-headline-md font-headline-md text-on-background text-sm leading-tight">{{ user.equipment }}</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-surface-container flex items-center justify-between text-sm text-on-surface-variant">
+                    <span>Workout Location: <strong class="text-on-surface">{{ user.workout_preference }}</strong></span>
+                    <span>Status: <strong class="text-primary font-bold">Ready to Start</strong></span>
+                </div>
+            </div>
+
+            <!-- Personalized Approach Card -->
+            <div class="md:col-span-12 bg-primary-container text-on-primary-container rounded-2xl p-card-padding md:p-8 shadow-[0px_4px_20px_rgba(31,41,55,0.08)] flex flex-col md:flex-row items-center gap-8">
+                <div class="md:w-3/4">
+                    <h2 class="text-headline-md font-headline-md text-on-primary-container mb-3 tracking-wide">{{ rec.focus_title }}</h2>
+                    <p class="text-body-lg font-body-lg text-on-primary-container opacity-95 leading-relaxed">
+                        {{ rec.approach }}
+                    </p>
+                </div>
+                <div class="md:w-1/4 flex justify-center">
+                    <div class="w-24 h-24 rounded-full bg-primary-fixed-dim/20 flex items-center justify-center border-2 border-primary-fixed">
+                        <span class="material-symbols-outlined text-5xl text-primary-fixed">route</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recommended Focus Areas -->
+            <div class="md:col-span-12 mt-4">
+                <h3 class="text-headline-md font-headline-md text-on-background mb-6">Recommended Focus Areas</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {% for area in rec.focus_areas %}
+                    <div class="group relative rounded-xl overflow-hidden shadow-[0px_4px_20px_rgba(31,41,55,0.08)] cursor-pointer">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-500 group-hover:scale-105" style="background-image: url('{{ area.image }}')"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-on-background/90 to-on-background/20"></div>
+                        <div class="relative h-48 p-6 flex flex-col justify-end">
+                            <div class="inline-flex items-center gap-2 text-{{ area.color }} mb-2">
+                                <span class="material-symbols-outlined">{{ area.icon }}</span>
+                            </div>
+                            <h4 class="text-headline-md font-headline-md text-surface-container-lowest mb-1">{{ area.name }}</h4>
+                            <p class="text-label-md font-label-md text-surface-variant text-gray-200">{{ area.desc }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </main>
+
+        <!-- CTA -->
+        <div class="text-center pb-8">
+            <a href="{{ url_for('dashboard') }}" class="bg-primary hover:bg-primary-container text-on-primary w-full md:w-auto px-12 py-5 rounded-2xl text-headline-md font-headline-md shadow-[0px_10px_30px_rgba(31,41,55,0.12)] transition-all hover:scale-[1.02] active:scale-95 inline-flex items-center justify-center gap-3">
+                Go To My Dashboard
+                <span class="material-symbols-outlined">arrow_forward</span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
